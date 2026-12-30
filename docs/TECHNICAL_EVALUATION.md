@@ -24,8 +24,9 @@ Requirements:
 - network access to GitHub and PyPI for acquisition only.
 
 ```bash
-git clone --depth 1 https://github.com/AETHERXGLOBAL/reprocert.git
+git clone --depth 1 --branch v1.0.0 https://github.com/AETHERXGLOBAL/reprocert.git
 cd reprocert
+test "$(git rev-parse HEAD)" = 1b471deafc747909fb419a05048546bc74bd4c29 || exit 1
 
 python -m venv .venv
 . .venv/bin/activate

@@ -100,3 +100,12 @@ path, rechecks the files and retains the claim and certificate on non-PASS
 outcomes. It never searches earlier run directories. For other layouts,
 adjust the evidence root and allowlist explicitly. Review test output and
 certificate excerpts for private data before enabling artifact uploads.
+
+## Release checks for source changes
+
+The initial stable release was published on 8 October 2026. Historical
+pre-publication checks requiring its absence now verify the authorized
+tag and channel commit, published GitHub release, available PyPI wheel
+and source distribution, protected branches, and active release rulesets.
+An unexpected channel move or an unavailable record fails these checks.
+The publisher and its authorization requirements have not changed.

@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - '.github/scripts/check_published_v1.py'
+      - 'tests/test_published_identity.py'
       - 'src/**'
       - 'tests/test_v1_destruction_b.py'
       - 'docs/V1_DESTRUCTION_B_PROTOCOL.md'
@@ -91,55 +93,5 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Attack premature release/channel state
-        shell: bash
-        run: |
-          set -euo pipefail
-          if git ls-remote --exit-code origin refs/heads/v1 >/dev/null 2>&1; then
-            echo "premature public v1 branch" >&2
-            exit 1
-          fi
-          if git ls-remote --exit-code origin refs/tags/v1.0.0 >/dev/null 2>&1; then
-            echo "premature public v1.0.0 tag" >&2
-            exit 1
-          fi
-          python - <<'PY'
-          import json
-          import urllib.error
-          import urllib.request
-
-          absent = {
-              "GitHub Release v1.0.0": "https://api.github.com/repos/AETHERXGLOBAL/reprocert/releases/tags/v1.0.0",
-              "PyPI 1.0.0": "https://pypi.org/pypi/aetherx-reprocert/1.0.0/json",
-          }
-          for label, url in absent.items():
-              try:
-                  urllib.request.urlopen(url, timeout=15)
-              except urllib.error.HTTPError as exc:
-                  if exc.code != 404:
-                      raise
-              else:
-                  raise SystemExit(f"{label} exists before release authorization")
-
-          for branch in ("main", "v0.2"):
-              with urllib.request.urlopen(
-                  f"https://api.github.com/repos/AETHERXGLOBAL/reprocert/branches/{branch}",
-                  timeout=15,
-              ) as response:
-                  payload = json.load(response)
-              assert payload["protected"] is True, (branch, payload["protected"])
-
-          with urllib.request.urlopen(
-              "https://api.github.com/repos/AETHERXGLOBAL/reprocert/rulesets",
-              timeout=15,
-          ) as response:
-              rulesets = json.load(response)
-          exact = [
-              item for item in rulesets
-              if item.get("name") == "Protect release v0.2.2a1"
-              and item.get("target") == "tag"
-              and item.get("enforcement") == "active"
-          ]
-          assert exact, rulesets
-          print("live release/channel/governance destruction: PASS")
-          PY
+      - name: Verify the authorized release, unchanged channel and active protections
+        run: python3 .github/scripts/check_published_v1.py

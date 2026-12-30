@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - '.github/scripts/check_published_v1.py'
+      - 'tests/test_published_identity.py'
       - '.github/workflows/release.yml'
       - '.github/workflows/v1-release-readiness.yml'
       - 'tests/test_v1_release_control.py'
@@ -37,38 +39,5 @@ jobs:
       - name: Verify release-control contract
         run: pytest tests/test_v1_release_control.py tests/test_release_workflow.py
 
-      - name: Prove stable-v1 public identities are not armed
-        shell: bash
-        run: |
-          set -euo pipefail
-          if git ls-remote --exit-code origin refs/heads/v1 >/dev/null 2>&1; then
-            echo "public v1 branch exists before release authorization" >&2
-            exit 1
-          fi
-          if git ls-remote --exit-code origin refs/tags/v1.0.0 >/dev/null 2>&1; then
-            echo "public v1.0.0 tag exists before release authorization" >&2
-            exit 1
-          fi
-          python - <<'PY'
-          import json
-          import urllib.error
-          import urllib.request
-
-          release_url = "https://api.github.com/repos/AETHERXGLOBAL/reprocert/releases/tags/v1.0.0"
-          try:
-              urllib.request.urlopen(release_url, timeout=15)
-          except urllib.error.HTTPError as exc:
-              if exc.code != 404:
-                  raise
-          else:
-              raise SystemExit("public v1.0.0 GitHub Release exists before authorization")
-
-          for branch in ("main", "v0.2"):
-              with urllib.request.urlopen(
-                  f"https://api.github.com/repos/AETHERXGLOBAL/reprocert/branches/{branch}",
-                  timeout=15,
-              ) as response:
-                  payload = json.load(response)
-              assert payload["protected"] is True, (branch, payload["protected"])
-          print("pre-release public identity and existing governance checks: PASS")
-          PY
+      - name: Verify the authorized release, unchanged channel and active protections
+        run: python3 .github/scripts/check_published_v1.py
