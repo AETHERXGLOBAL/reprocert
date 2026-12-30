@@ -73,7 +73,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--workdir", default=".")
     p.add_argument("--output", "-o", default="reprocert-pytest-certificate.json")
-    p.add_argument("--junit", default=".reprocert-pytest-junit.xml")
+    p.add_argument(
+        "--junit", default=".reprocert-pytest-junit.xml",
+        help="JUnit file name relative to the new per-run output directory",
+    )
     p.add_argument("--json", action="store_true")
     p.add_argument(
         "pytest_args",
@@ -410,12 +413,17 @@ def _certificate_summary(
     certificate: dict[str, Any],
     output: Path,
 ) -> dict[str, Any]:
-    return {
+    summary = {
         "claim_id": certificate["metadata"]["claim_id"],
         "verdict": certificate["verdict"],
         "certificate": str(output),
         "certificate_sha256": certificate["integrity"]["certificate_sha256"],
     }
+    if directory := certificate["run"].get("output_directory"):
+        summary["output_directory"] = directory
+    if error := certificate["run"].get("execution_error"):
+        summary["execution_error"] = error
+    return summary
 
 
 def _print_certificate_result(
@@ -428,6 +436,11 @@ def _print_certificate_result(
         print(f"ReproCert verdict: {summary['verdict']}")
         print(f"Certificate: {summary['certificate']}")
         print(f"Digest: {summary['certificate_sha256']}")
+        if "execution_error" in summary:
+            print(summary["execution_error"])
+        elif "output_directory" in summary and summary["verdict"] == "INCONCLUSIVE":
+            print("Check the certificate diagnostics. Write declared outputs under "
+                  f"REPROCERT_OUTPUT_DIR ({summary['output_directory']}).")
 
 
 def _diff_payload(

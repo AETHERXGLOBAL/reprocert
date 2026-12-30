@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import json
+import re
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from .certificate import CERT_KIND, SUPPORTED_CERT_API_VERSIONS, compute_certificate_digest
 from .claim import load_claim
+from .outputs import OUTPUT_PREFIX, bind_command, bind_source, output_file, output_names
 from .util import sha256_file
 
 
@@ -29,6 +32,15 @@ def verify_certificate(
     evidence_root: str | Path | None = None,
 ) -> dict[str, Any]:
     checks: list[dict[str, Any]] = []
+    for field in ("run", "claim", "integrity"):
+        if not isinstance(certificate.get(field), dict):
+            return _verification_result([_result(field, False, "object", "missing or invalid")])
+    for field in ("checks", "evidence"):
+        items = certificate.get(field)
+        if not isinstance(items, list) or not all(isinstance(item, dict) for item in items):
+            return _verification_result([_result(field, False, "object array", "missing or invalid")])
+    if certificate.get("verdict") not in ("PASS", "FAIL", "INCONCLUSIVE", "ERROR"):
+        return _verification_result([_result("verdict", False, "known verdict", "missing or invalid")])
 
     recorded = certificate.get("integrity", {}).get("certificate_sha256")
     computed = compute_certificate_digest(certificate)
@@ -62,9 +74,13 @@ def verify_certificate(
                 claim.digest,
             )
         )
+        if output_names(claim.spec):
+            valid = _outputs_match_claim(certificate, claim.spec)
+            checks.append(_result("output_bindings", valid, True, valid))
 
     if evidence_root is not None:
         root = Path(evidence_root).resolve()
+        directory = certificate.get("run", {}).get("output_directory")
         for record in certificate.get("evidence", []):
             rel = record.get("path")
             if not isinstance(rel, str):
@@ -78,10 +94,10 @@ def verify_certificate(
                 )
                 continue
 
-            path = (root / rel).resolve()
             try:
+                path = (root / rel).resolve()
                 path.relative_to(root)
-            except ValueError:
+            except (ValueError, OSError, RuntimeError):
                 checks.append(
                     _result(
                         f"evidence:{rel}",
@@ -91,6 +107,16 @@ def verify_certificate(
                     )
                 )
                 continue
+
+            if directory and rel.startswith(f"{directory}/"):
+                try:
+                    path = output_file(root, rel)
+                except (OSError, ValueError):
+                    checks.append(
+                        _result(f"evidence:{rel}", False, record.get("sha256"),
+                                "missing or invalid run output")
+                    )
+                    continue
 
             if not path.is_file():
                 checks.append(
@@ -113,6 +139,10 @@ def verify_certificate(
                 )
             )
 
+    return _verification_result(checks)
+
+
+def _verification_result(checks: list[dict[str, Any]]) -> dict[str, Any]:
     passed = all(check["status"] == "PASS" for check in checks)
     return {
         "status": "PASS" if passed else "FAIL",
@@ -124,6 +154,37 @@ def verify_certificate(
             "attestation when producer identity matters."
         ),
     }
+
+
+def _outputs_match_claim(certificate: dict[str, Any], spec: dict[str, Any]) -> bool:
+    """Check recorded paths against the declaration even after a digest reseal."""
+    run = certificate["run"]
+    directory = run.get("output_directory")
+    if not isinstance(directory, str) or not re.fullmatch(OUTPUT_PREFIX + r"[a-z0-9_]+", directory):
+        return False
+    if run.get("command") != bind_command(spec["command"], directory):
+        return False
+    if run.get("working_directory") != str(spec.get("working_directory", ".")):
+        return False
+    paths = {name: f"{directory}/{name}" for name in output_names(spec)}
+    declared = Counter(
+        item if isinstance(item, str) else paths[item["output"]]
+        for item in spec["evidence"]
+    )
+    recorded = [item.get("path") for item in certificate.get("evidence", [])]
+    if not all(isinstance(path, str) for path in recorded):
+        return False
+    actual = Counter(recorded)
+    if actual - declared:
+        return False
+    if certificate["verdict"] in {"PASS", "FAIL"} and actual != declared:
+        return False
+    expected = [] if certificate["verdict"] == "ERROR" else spec["checks"]
+    return [
+        (check.get("id"), check.get("source")) for check in certificate["checks"]
+    ] == [
+        (check["id"], bind_source(check["source"], paths)) for check in expected
+    ]
 
 
 def _expected_verdict(certificate: dict[str, Any]) -> str:

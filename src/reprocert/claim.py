@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 import yaml
@@ -15,6 +15,7 @@ LEGACY_CLAIM_API_VERSION = "reprocert.dev/v1alpha1"
 SUPPORTED_CLAIM_API_VERSIONS = frozenset({CLAIM_API_VERSION, LEGACY_CLAIM_API_VERSION})
 CLAIM_KIND = "ReproducibilityClaim"
 JUNIT_METRICS = {"tests", "failures", "errors", "skipped", "passed", "time_seconds"}
+OUTPUT_ARGUMENT = "${REPROCERT_OUTPUT_DIR}/"
 
 
 class ClaimError(ValueError):
@@ -119,12 +120,38 @@ def validate_claim(raw: dict[str, Any]) -> None:
             raise ClaimError("spec.expected_exit_code must be an integer")
 
     evidence = spec.get("evidence", [])
-    if not isinstance(evidence, list) or not all(
-        isinstance(item, str) and item for item in evidence
-    ):
-        raise ClaimError("spec.evidence must be an array of relative file paths")
-    for rel in evidence:
-        _validate_relative_path(rel, "evidence")
+    if not isinstance(evidence, list):
+        raise ClaimError("spec.evidence must be an array")
+    outputs: dict[PureWindowsPath, str] = {}
+    for item in evidence:
+        if isinstance(item, str) and item:
+            _validate_relative_path(item, "evidence")
+        elif (
+            raw["apiVersion"] == CLAIM_API_VERSION
+            and isinstance(item, dict)
+            and set(item) == {"output"}
+        ):
+            name = item["output"]
+            _validate_output_name(name)
+            key = PureWindowsPath(name)
+            if key in outputs:
+                raise ClaimError(f"Duplicate output path: {name!r}")
+            outputs[key] = name
+        else:
+            raise ClaimError("Expected a relative evidence path or v1 {output: path}")
+    declared_paths = set(outputs.values())
+    if outputs:
+        for item in evidence:
+            if isinstance(item, str):
+                if PureWindowsPath(item) in outputs:
+                    raise ClaimError(f"Evidence cannot be both input and output: {item!r}")
+                declared_paths.add(item)
+        for arg in command:
+            if (
+                arg.startswith(OUTPUT_ARGUMENT)
+                and arg[len(OUTPUT_ARGUMENT):] not in outputs.values()
+            ):
+                raise ClaimError(f"Undeclared output argument: {arg!r}")
 
     if "container" in spec:
         try:
@@ -172,6 +199,8 @@ def validate_claim(raw: dict[str, Any]) -> None:
             if not isinstance(path, str) or not path:
                 raise ClaimError(f"Check {check_id}: source.path is required")
             _validate_relative_path(path, f"check {check_id} source")
+            if outputs and path not in declared_paths:
+                raise ClaimError(f"Check {check_id}: use an exact declared evidence path")
 
         if source_type == "json" and not isinstance(source.get("pointer", ""), str):
             raise ClaimError(f"Check {check_id}: source.pointer must be a string")
@@ -208,3 +237,14 @@ def _validate_relative_path(value: str, label: str) -> None:
         raise ClaimError(
             f"{label} path must stay inside the working directory: {value!r}"
         )
+
+
+def _validate_output_name(name: Any) -> None:
+    # Require the same portable spelling in YAML, argv and evidence bundles.
+    if (
+        not isinstance(name, str)
+        or any(c in '\\:*?"<>|$%' or ord(c) < 32 for c in name)
+        or any(not part or part.endswith((" ", ".")) for part in name.split("/"))
+        or any(PureWindowsPath(part).is_reserved() for part in name.split("/"))
+    ):
+        raise ClaimError(f"Invalid relative output path: {name!r}")

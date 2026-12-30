@@ -34,7 +34,9 @@ def test_init_auto_detects_pytest_and_generated_claim_runs(tmp_path: Path) -> No
     assert result.profile == "pytest"
     certificate = run_claim(load_claim(tmp_path / "reprocert.yml"))
     assert certificate["verdict"] == "PASS"
-    assert (tmp_path / "reprocert-junit.xml").is_file()
+    directory = certificate["run"]["output_directory"]
+    assert (tmp_path / directory / "reprocert-junit.xml").is_file()
+    assert certificate["evidence"][0]["path"] == f"{directory}/reprocert-junit.xml"
 
 
 def test_init_can_generate_github_actions_workflow(tmp_path: Path) -> None:

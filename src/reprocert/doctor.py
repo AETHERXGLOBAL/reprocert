@@ -85,6 +85,21 @@ def run_doctor(
                     f"{claim.claim_id} ({resolved_claim})",
                 )
             )
+            legacy_file = {
+                "benchmark-threshold": "benchmark.json",
+                "pytest-quality-gate": "reprocert-junit.xml",
+                "pytest-native": ".reprocert-pytest-junit.xml",
+            }.get(claim.claim_id)
+            if legacy_file and legacy_file in claim.spec.get("evidence", []):
+                checks.append(
+                    DoctorCheck(
+                        "evidence_freshness",
+                        "WARN",
+                        f"{legacy_file} can predate this run. Compare with a fresh "
+                        "template in a separate directory and migrate the producer "
+                        "to REPROCERT_OUTPUT_DIR before relying on new measurements.",
+                    )
+                )
         except (ClaimError, OSError, ValueError) as exc:
             checks.append(DoctorCheck("claim", "FAIL", str(exc)))
     else:

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .certificate import seal_certificate
-from .claim import Claim, validate_claim
+from .claim import OUTPUT_ARGUMENT, Claim, validate_claim
 from .runner import run_claim
 
 
@@ -23,6 +23,7 @@ def run_pytest_adapter(
     junit_rel = Path(junit_path)
     if junit_rel.is_absolute() or ".." in junit_rel.parts:
         raise ValueError("pytest JUnit path must stay inside the working directory")
+    junit_path = junit_rel.as_posix()
 
     generated_claim = workdir / ".reprocert-pytest-claim.json"
 
@@ -32,7 +33,7 @@ def run_pytest_adapter(
         "pytest",
         *pytest_args,
         "--junitxml",
-        junit_path,
+        OUTPUT_ARGUMENT + junit_path,
     ]
 
     raw: dict[str, Any] = {
@@ -46,7 +47,7 @@ def run_pytest_adapter(
         "spec": {
             "command": command,
             "accepted_exit_codes": [0, 1],
-            "evidence": [junit_path],
+            "evidence": [{"output": junit_path}],
             "checks": [
                 {
                     "id": "pytest-failures",

@@ -35,33 +35,48 @@ runs:
       shell: bash
       run: python -m pip install "$GITHUB_ACTION_PATH"
 
-    - name: Execute claim
-      id: execute
-      shell: bash
-      run: |
-        set +e
-        reprocert run "${{ inputs.claim }}" --output "${{ inputs.certificate }}"
-        rc=$?
-        echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
-        exit 0
-
-    - name: Export result
+    - name: Execute claim and export this invocation's result
       id: result
       shell: python
       env:
+        REPROCERT_CLAIM: ${{ inputs.claim }}
         REPROCERT_CERTIFICATE: ${{ inputs.certificate }}
       run: |
-        import json
         import os
         from pathlib import Path
+        import subprocess
+        import sys
+        import tempfile
 
-        cert = json.loads(
-            Path(os.environ["REPROCERT_CERTIFICATE"]).read_text(encoding="utf-8")
-        )
-        verdict = cert["verdict"]
+        from reprocert.cli import EXIT_BY_VERDICT
+        from reprocert.verification import load_certificate, verify_certificate
+
+        claim = Path(os.environ["REPROCERT_CLAIM"])
+        destination = Path(os.environ["REPROCERT_CERTIFICATE"])
+        if destination.resolve() == claim.resolve():
+            raise SystemExit("The certificate must have a separate destination.")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        # An invalid claim or a failed runner must never reuse an old PASS.
+        with tempfile.TemporaryDirectory(dir=destination.parent) as directory:
+            candidate = Path(directory) / "result.json"
+            result = subprocess.run([
+                sys.executable, "-m", "reprocert", "run", str(claim), "-o", str(candidate)
+            ])
+            if not candidate.is_file():
+                raise SystemExit("This invocation did not produce a certificate.")
+            cert = load_certificate(candidate)
+            verdict = cert["verdict"]
+            if EXIT_BY_VERDICT.get(verdict) != result.returncode:
+                raise SystemExit("ReproCert process status and verdict disagree.")
+            evidence_root = claim.resolve().parent / cert["run"]["working_directory"]
+            verification = verify_certificate(
+                cert, claim_path=claim, evidence_root=evidence_root
+            )
+            if verification["status"] != "PASS":
+                raise SystemExit("Certificate verification failed.")
+            candidate.replace(destination)
+
         digest = cert["integrity"]["certificate_sha256"]
-        print(f"ReproCert verdict: {verdict}")
-        print(f"ReproCert certificate digest: {digest}")
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
             handle.write(f"verdict={verdict}\n")
             handle.write(f"certificate_digest={digest}\n")
@@ -69,17 +84,11 @@ runs:
     - name: Enforce claim verdict
       shell: python
       env:
-        REPROCERT_CERTIFICATE: ${{ inputs.certificate }}
+        REPROCERT_VERDICT: ${{ steps.result.outputs.verdict }}
       run: |
-        import json
         import os
         import sys
-        from pathlib import Path
-
-        verdict = json.loads(
-            Path(os.environ["REPROCERT_CERTIFICATE"]).read_text(encoding="utf-8")
-        )["verdict"]
-        sys.exit(0 if verdict == "PASS" else 1)
+        sys.exit(0 if os.environ["REPROCERT_VERDICT"] == "PASS" else 1)
 branding:
   icon: check-circle
   color: blue

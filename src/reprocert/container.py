@@ -74,6 +74,8 @@ def build_docker_command(
     profile: dict[str, Any],
     working_dir: Path,
     command: list[str],
+    *,
+    output_directory: str | None = None,
 ) -> list[str]:
     validated = validate_container_profile(profile)
 
@@ -86,6 +88,10 @@ def build_docker_command(
     uid = os.getuid()
     gid = os.getgid()
     mount = f"{working_dir.resolve()}:/workspace:rw"
+    environment = (
+        ["--env", f"REPROCERT_OUTPUT_DIR=/workspace/{output_directory}"]
+        if output_directory else []
+    )
 
     return [
         "docker",
@@ -108,6 +114,7 @@ def build_docker_command(
         mount,
         "--workdir",
         "/workspace",
+        *environment,
         validated["image"],
         *command,
     ]

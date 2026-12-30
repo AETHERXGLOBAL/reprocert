@@ -82,10 +82,10 @@ spec:
     - pytest
     - -q
     - --junitxml
-    - reprocert-junit.xml
+    - "${REPROCERT_OUTPUT_DIR}/reprocert-junit.xml"
   accepted_exit_codes: [0, 1]
   evidence:
-    - reprocert-junit.xml
+    - output: reprocert-junit.xml
   checks:
     - id: pytest-failures
       source:
@@ -113,8 +113,9 @@ spec:
   command:
     - python
     - benchmark.py
+  # Write benchmark.json under os.environ["REPROCERT_OUTPUT_DIR"].
   evidence:
-    - benchmark.json
+    - output: benchmark.json
   checks:
     - id: median-threshold
       source:
@@ -145,10 +146,33 @@ spec:
 
 
 def _local_readme(profile: str) -> str:
+    instructions = ""
+    if profile == "benchmark":
+        instructions = """
+In benchmark.py, write the measured value to this run's directory.
+Keep reading project files from the usual working directory.
+
+    import json
+    import os
+    from pathlib import Path
+
+    result = Path(os.environ["REPROCERT_OUTPUT_DIR"]) / "benchmark.json"
+    result.write_text(json.dumps({"median_ms": median_ms}), encoding="utf-8")
+
+Use your own measured median_ms. A benchmark.json in the project root
+cannot satisfy this claim. A skipped measurement should leave no output.
+"""
+    if profile in {"benchmark", "pytest"}:
+        instructions += """
+Each invocation keeps evidence under a new reprocert-run-* directory.
+Keep the exact evidence paths listed in the certificate for later verification.
+Exclude these directories from version control and review files before sharing.
+This claim requires a runner that supports output declarations.
+"""
     return f"""# ReproCert project configuration
 
 Profile: {profile}
-
+{instructions}
 Run locally:
 
     reprocert doctor
@@ -195,16 +219,51 @@ jobs:
           python-version: '3.13'
 
 """ + install_step + """
+      # This scaffold needs a version of @v1 that supports the generated claim.
       - name: Run ReproCert
+        id: claim
         uses: AETHERXGLOBAL/reprocert@v1
         with:
           claim: reprocert.yml
           certificate: reprocert-certificate.json
 
-      - name: Upload certificate
+      # Review report contents before enabling this workflow in a public project.
+      - name: Select the current report only
+        id: report
+        if: ${{ !cancelled() && steps.claim.outputs.certificate-digest != '' }}
+        shell: python
+        env:
+          CURRENT_DIGEST: ${{ steps.claim.outputs.certificate-digest }}
+        run: |
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          from reprocert.verification import verify_certificate
+
+          cert = json.loads(Path("reprocert-certificate.json").read_text(encoding="utf-8"))
+          verification = verify_certificate(cert, claim_path="reprocert.yml", evidence_root=".")
+          if verification["status"] != "PASS":
+              raise SystemExit("Claim, certificate or evidence no longer match.")
+          if cert["integrity"]["certificate_sha256"] != os.environ["CURRENT_DIGEST"]:
+              raise SystemExit("Certificate changed after the run.")
+          directory = cert["run"].get("output_directory", "")
+          if re.fullmatch(r"reprocert-run-[a-z0-9_]+", directory):
+              for entry in cert["evidence"]:
+                  if entry["path"] in (f"{directory}/benchmark.json", f"{directory}/reprocert-junit.xml"):
+                      with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                          print("path=" + entry["path"], file=output)
+                      break
+
+      - name: Upload claim, certificate and available report
+        if: ${{ !cancelled() && steps.report.outcome == 'success' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: reprocert-certificate
-          path: reprocert-certificate.json
+          path: |
+            reprocert.yml
+            reprocert-certificate.json
+            ${{ steps.report.outputs.path }}
           if-no-files-found: error
 """
