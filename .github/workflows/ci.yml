@@ -192,6 +192,40 @@ jobs:
           assert profile["no_new_privileges"] is True
           assert cert["verdict"] == "PASS"
 
+      - name: Exercise fresh, repeated and missing outputs in the same hardened profile
+        shell: python
+        run: |
+          import json
+          import subprocess
+          from pathlib import Path
+
+          raw = json.loads(Path("container-claim.json").read_text())
+          raw["apiVersion"] = "reprocert.dev/v1"
+          raw["spec"]["evidence"] = [{"output": "result.txt"}]
+          prior = Path("result.txt")
+          assert prior.read_text() == "ok"
+          directories = set()
+          for i, (command, expected, code) in enumerate([
+              ('printf ok > "$REPROCERT_OUTPUT_DIR/result.txt"', "PASS", 0),
+              ('printf ok > "$REPROCERT_OUTPUT_DIR/result.txt"', "PASS", 0),
+              ("true", "INCONCLUSIVE", 3),
+          ]):
+              raw["spec"]["command"] = ["sh", "-c", command]
+              claim = f"container-output-{i}.json"
+              cert = f"container-record-{i}.json"
+              Path(claim).write_text(json.dumps(raw))
+              proc = subprocess.run(["reprocert", "run", claim, "-o", cert])
+              record = json.loads(Path(cert).read_text())
+              assert (proc.returncode, record["verdict"]) == (code, expected)
+              directory = record["run"]["output_directory"]
+              assert directory not in directories
+              directories.add(directory)
+              paths = [r["path"] for r in record["evidence"]]
+              assert paths == ([f"{directory}/result.txt"] if code == 0 else [])
+              assert prior.read_text() == "ok"
+              subprocess.run(["reprocert", "verify", cert, "--claim", claim,
+                              "--evidence-root", "."], check=True)
+
   package:
     name: Build package
     runs-on: ubuntu-latest

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import ntpath
 from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 from typing import Any
@@ -239,12 +240,19 @@ def _validate_relative_path(value: str, label: str) -> None:
         )
 
 
+def _reserved_component(part: str) -> bool:
+    # Apply Windows device-name rules to portable evidence on all hosts.
+    if hasattr(ntpath, "isreserved"):
+        return ntpath.isreserved(part)
+    return PureWindowsPath(part).is_reserved()
+
+
 def _validate_output_name(name: Any) -> None:
     # Require the same portable spelling in YAML, argv and evidence bundles.
     if (
         not isinstance(name, str)
         or any(c in '\\:*?"<>|$%' or ord(c) < 32 for c in name)
         or any(not part or part.endswith((" ", ".")) for part in name.split("/"))
-        or any(PureWindowsPath(part).is_reserved() for part in name.split("/"))
+        or any(_reserved_component(part) for part in name.split("/"))
     ):
         raise ClaimError(f"Invalid relative output path: {name!r}")
