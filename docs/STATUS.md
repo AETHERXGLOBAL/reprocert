@@ -1,8 +1,33 @@
 # ReproCert — Current Product Status
 
-## Stable v1.0.0 — qualified public product
+## Stable v1.1.0
 
-**Current stable release:** `v1.0.0` (2026-10-09 closeout), released from immutable commit `1b471deafc747909fb419a05048546bc74bd4c29`.
+Install `aetherx-reprocert==1.1.0` with Python 3.11–3.14. The [five-minute guide](QUICKSTART_5_MIN.md) starts with an empty directory. The [migration guide](RUN_OUTPUTS.md) covers existing benchmark and pytest claims.
+
+| Release record | Reference |
+| --- | --- |
+| GitHub release | [v1.1.0](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0) |
+| Immutable source | [`e308e98bd07e577870f78ee968205047ad256516`](https://github.com/AETHERXGLOBAL/reprocert/commit/e308e98bd07e577870f78ee968205047ad256516) |
+| PyPI wheel and source archive | [aetherx-reprocert 1.1.0](https://pypi.org/project/aetherx-reprocert/1.1.0/#files) |
+| Build and Trusted Publishing | [Release run #52706034407](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706034407) |
+| Public distribution and pinned Action checks | [PR #48](https://github.com/AETHERXGLOBAL/reprocert/pull/48) |
+| Moving Action channel | [`AETHERXGLOBAL/reprocert@v1`](https://github.com/AETHERXGLOBAL/reprocert/tree/v1) |
+
+The release adds per-run file outputs, optional strict checks for file declarations and a separate JUnit path for each native pytest run. The 1.1.0 Action verifies the current invocation before exporting a certificate digest.
+
+The public consumer workflow checks the published wheel on Ubuntu, Windows and macOS with Python 3.11, 3.12, 3.13 and 3.14. It checks the source distribution and GitHub Actions on Ubuntu. [PR #48](https://github.com/AETHERXGLOBAL/reprocert/pull/48) covers the pre-promotion checks for the pinned 1.1.0 Action and the previous 1.0.0 channel. The protected `@v1` branch now points to the 1.1.0 release source.
+
+The [post-promotion consumer run](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706775038) checked the moving Action against the pinned release. Two individual Ubuntu index reads initially listed only older versions, one before and one after promotion. Both tests passed on retry with their original hash requirements. If a mirror still lists only 1.0.0, check the index before installing. Do not remove a version or hash pin to work around a stale mirror.
+
+The README bundled in the 1.1.0 distributions was frozen during qualification. It refers to the previous installation example. Use the exact 1.1.0 command above and the [current instructions](https://github.com/AETHERXGLOBAL/reprocert#run-a-claim-in-one-minute).
+
+### What the evidence establishes
+
+A declared output must be present in the new run directory. String paths can refer to existing files. A producer can still copy stale data, and verification cannot establish the measurement time. For producer identity, check a separate signed attestation. Project-run CI demonstrates compatibility in the tested configurations. [Independent adoption](ADOPTION.md) requires evidence from outside AETHER X.
+
+## Historical stable v1.0.0
+
+The initial stable release closed on 2026-10-09 at commit `1b471deafc747909fb419a05048546bc74bd4c29`. The results below describe that release and its initial channel state.
 
 - GitHub Release: https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.0.0
 - PyPI: `aetherx-reprocert==1.0.0` — https://pypi.org/project/aetherx-reprocert/1.0.0/
@@ -29,8 +54,6 @@ Stable describes a tested and supported **product contract**, not independent ad
 v1 is a **forward reader** for supported Alpha artifacts. The historical Alpha is not required to read v1 artifacts. Tested CI environments do not establish compatibility with all future hosts.
 
 ## Historical supported Alpha product state
-
-
 
 **ReproCert v0.2.2a1 is the Final Supported Alpha Release within its documented Python/CLI/GitHub Action product boundary.**
 

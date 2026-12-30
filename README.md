@@ -10,7 +10,7 @@
   <a href="https://github.com/AETHERXGLOBAL/reprocert/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/AETHERXGLOBAL/reprocert/actions/workflows/ci.yml/badge.svg"></a>
   <a href="./LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue.svg"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-blue.svg">
-  <img alt="Status: Stable v1.0.0" src="https://img.shields.io/badge/Status-Stable%20v1.0.0-brightgreen.svg">
+  <a href="https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0"><img alt="Stable v1.1.0" src="https://img.shields.io/badge/Status-Stable%20v1.1.0-brightgreen.svg"></a>
   <a href="https://pypi.org/project/aetherx-reprocert/"><img alt="PyPI" src="https://img.shields.io/pypi/v/aetherx-reprocert.svg"></a>
 </p>
 
@@ -20,22 +20,31 @@
 
 ---
 
-## Try a claim in one minute
+## Run a claim in one minute
 
-Use Python 3.11–3.14 in a fresh virtual environment. Run these commands from a checkout containing [the example](examples/try_reprocert.py). The example uses a temporary directory and only needs the installed package.
+Use a fresh Python 3.11–3.14 virtual environment. You can run this example without cloning a repository or creating an account.
 
 ```sh
-python -m pip install "aetherx-reprocert==1.0.0"
-python examples/try_reprocert.py
+python -m pip install "aetherx-reprocert==1.1.0"
+mkdir reprocert-demo
+cd reprocert-demo
+reprocert init command
+reprocert doctor --strict-outputs
+reprocert run reprocert.yml --strict-outputs -o certificate.json
+reprocert verify certificate.json --claim reprocert.yml --evidence-root .
 ```
 
-| What you change | What you should see |
-| --- | --- |
-| Expect three rows, produce three | PASS and a verified certificate |
-| Edit the saved report after the run | Verification rejects the changed file |
-| Expect four rows, produce three | FAIL and a verified certificate of the failure |
+Look for `ReproCert verdict: PASS` followed by `Certificate verification: PASS`. The first result means the command printed the expected marker. The second means the saved record passes the verification checks.
 
-**Source build** — Version 1.1.0 is under qualification. To try it in a separate virtual environment, run `python -m pip install .` from this checkout, then run the same example. See [how to migrate existing projects](docs/RUN_OUTPUTS.md). The published 1.0.0 package and Action require clean workspaces for generated reports.
+To see what happens when a file changes, run `python examples/try_reprocert.py` from the root of the [v1.1.0 checkout](https://github.com/AETHERXGLOBAL/reprocert/tree/v1.1.0). The [example](examples/try_reprocert.py) creates a new temporary workspace for each case.
+
+| Scenario | Expected result |
+| --- | --- |
+| Expect three rows and produce three | `PASS` with a verified certificate |
+| Edit the report after the run | Verification rejects the changed file |
+| Expect four rows and produce three | `FAIL` with a verified record of the failure |
+
+**Upgrading from 1.0.0?** [Migrate generated reports](docs/RUN_OUTPUTS.md) by declaring each one as an `output` and writing it under `REPROCERT_OUTPUT_DIR`. Existing string paths can still read older files. A separate directory prevents accidental reuse of a previous report. A producer can still copy old data into a new file.
 
 ## Why developers use it
 
@@ -75,47 +84,18 @@ ReproCert is intentionally narrow. It does **not** claim that a benchmark is unb
 
 `CERTIFICATE INTEGRITY ≠ PRODUCER AUTHENTICITY ≠ EVIDENCE-SOURCE TRUTH ≠ SCIENTIFIC VALIDITY`
 
-## Quickstart — self-service
+## Add ReproCert to an existing project
 
-No AETHER X account, API key, hosted service, or approval is required.
+In a project with pytest and its dependencies installed, run the following from the project root. Review the generated claim and GitHub workflow before executing them.
 
-Install from PyPI:
-
-```bash
-python -m pip install "aetherx-reprocert==1.0.0"
-```
-
-The stable GitHub v1 channel is available as an alternative:
-
-```bash
-python -m pip install "git+https://github.com/AETHERXGLOBAL/reprocert.git@v1"
-```
-
-Initialize a pytest project and generate a GitHub Actions workflow:
-
-```bash
+```sh
 reprocert init pytest --github-actions
-reprocert doctor
-reprocert run reprocert.yml -o reprocert-certificate.json
+reprocert doctor --strict-outputs
+reprocert run reprocert.yml --strict-outputs -o reprocert-certificate.json
 reprocert verify reprocert-certificate.json --claim reprocert.yml --evidence-root .
 ```
 
-For other workflows:
-
-```bash
-reprocert init command --github-actions
-reprocert init benchmark --github-actions
-```
-
-Or run `reprocert init --github-actions` and let ReproCert conservatively detect pytest.
-
-Expected result:
-
-```text
-ReproCert verdict: PASS
-```
-
-See the [5-Minute Start](docs/QUICKSTART_5_MIN.md) and [Troubleshooting](docs/TROUBLESHOOTING.md).
+Choose `reprocert init command` for a simple command or `reprocert init benchmark` for a measurement. The benchmark profile expects you to supply `benchmark.py`. See the [5-Minute Start](docs/QUICKSTART_5_MIN.md), [complete benchmark](docs/RUN_OUTPUTS.md#try-a-benchmark-with-one-supplied-input) and [troubleshooting guide](docs/TROUBLESHOOTING.md).
 
 ### Independent technical evaluation
 
@@ -166,30 +146,28 @@ You do **not** need to redesign your project around ReproCert. The preferred fir
 
 You can also read the public adopter call in [Issue #7](https://github.com/AETHERXGLOBAL/reprocert/issues/7).
 
-## Example claim for the 1.1.0 source build
+## Require a new report on each run
 
-The producer writes `results.json` into `REPROCERT_OUTPUT_DIR` after measuring the median. The 1.0.0 runner rejects the new output syntax. See the [complete example](docs/RUN_OUTPUTS.md) for the code and commands.
+This claim reads `input.json` and requires `benchmark.py` to write `benchmark.json` in the directory supplied through `REPROCERT_OUTPUT_DIR`. The check uses the logical filename. The certificate records the concrete path for that invocation.
 
 ```yaml
 apiVersion: reprocert.dev/v1
 kind: ReproducibilityClaim
 metadata:
-  id: api-latency
-  title: Median latency stays below the declared threshold
+  id: sort-latency
 spec:
   command: [python, benchmark.py]
-  timeout_seconds: 60
   evidence:
-    - output: results.json
+    - input.json
+    - output: benchmark.json
   checks:
-    - id: latency
-      source:
-        type: json
-        path: results.json
-        pointer: /median_ms
+    - id: median
+      source: {type: json, path: benchmark.json, pointer: /median_ms}
       op: lt
-      expected: 2000
+      expected: 1000
 ```
+
+The [complete example](docs/RUN_OUTPUTS.md#try-a-benchmark-with-one-supplied-input) includes both files and the strict-mode commands. An accepted command that produces no required report gives `INCONCLUSIVE` even if a passing `benchmark.json` exists in the project root.
 
 ### Supported observation sources
 
@@ -212,7 +190,7 @@ The distinction matters: a crashed benchmark is not automatically evidence that 
 
 ## GitHub Action
 
-Use ReproCert directly in another repository:
+Use `@v1` to follow the protected stable branch. For the exact [1.1.0 source](https://github.com/AETHERXGLOBAL/reprocert/commit/e308e98bd07e577870f78ee968205047ad256516), use `AETHERXGLOBAL/reprocert@e308e98bd07e577870f78ee968205047ad256516`. Add these steps after checking out the project and installing its dependencies.
 
 ```yaml
 - uses: AETHERXGLOBAL/reprocert@v1
@@ -320,6 +298,9 @@ A certificate self-digest is a stable content identifier. It is **not** a digita
 - [Claim suites](docs/SUITES.md)
 - [JUnit integration](docs/JUNIT.md)
 - [Pytest-native adapter](docs/PYTEST.md)
+- [Run outputs and migration](docs/RUN_OUTPUTS.md)
+- [Compatibility](docs/COMPATIBILITY.md)
+- [Changelog](CHANGELOG.md)
 - [Container profile](docs/CONTAINER_PROFILE.md)
 - [Policy layer](docs/POLICY.md)
 - [5-minute start](docs/QUICKSTART_5_MIN.md)
@@ -336,7 +317,7 @@ A certificate self-digest is a stable content identifier. It is **not** a digita
 - [Governance](GOVERNANCE.md)
 - [Support](SUPPORT.md)
 
-## Stable v1.0.0 product scope
+## Stable v1.1.0 product scope
 
 Included today:
 
@@ -349,7 +330,8 @@ Included today:
 - pytest-native quality-gate adapter;
 - digest-pinned hardened Docker execution profile;
 - certificate acceptance policies kept separate from claim verdicts;
-- SHA-256 evidence records;
+- SHA-256 evidence records and per-run output directories
+- optional strict checks for undeclared files and static inputs
 - non-secret environment capture;
 - canonical certificate digest;
 - offline certificate verification;
@@ -386,19 +368,11 @@ See [Adoption Evidence](docs/ADOPTION.md).
 
 ## Project status
 
-**Stable v1.0.0 — publicly released and qualified within the documented product boundary.**
+**Stable v1.1.0** is available on [GitHub](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0) and [PyPI](https://pypi.org/project/aetherx-reprocert/1.1.0/). The protected [`@v1` branch](https://github.com/AETHERXGLOBAL/reprocert/tree/v1) follows the stable release line.
 
-- Immutable GitHub release: [v1.0.0](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.0.0).
-- Published package: [aetherx-reprocert==1.0.0](https://pypi.org/project/aetherx-reprocert/1.0.0/).
-- Protected major Action/install channel: [@v1](https://github.com/AETHERXGLOBAL/reprocert/tree/v1).
-- Verified public consumers: [v1 Public Consumer Qualification](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/37846420495) — public PyPI wheel on 12 tested OS/Python combinations, real @v1 Action consumption, integrity/tamper checks and exact-source channel binding.
-- Release publication: [Release workflow](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/37844876488) — version/source binding and PyPI Trusted Publishing succeeded.
+See the [publication run](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706034407), [public consumer checks in PR #48](https://github.com/AETHERXGLOBAL/reprocert/pull/48) and [release history](docs/STATUS.md) for the scope of testing. These checks use AETHER X workflows. Independent adoption requires separate evidence.
 
-The previous `v0.2.2a1` Final Supported Alpha and protected `@v0.2` rollback channel remain preserved. Compatibility is forward-reader only: v1 reads supported Alpha artifacts, not the reverse.
-
-**Boundaries:** Certificate integrity is not producer authentication, evidence-source truth, scientific validation, independent external adoption, or a security certification. The runtime matrix proves only the tested GitHub-hosted configurations.
-
-See [Current Product Status](docs/STATUS.md) for exact qualification evidence, historical Alpha status and declared limitations.
+The [compatibility contract](docs/COMPATIBILITY.md) covers older v1 claims, supported Alpha records and rollback. The protected `@v0.2` channel remains available for historical reproduction.
 
 ## License
 

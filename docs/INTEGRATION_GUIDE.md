@@ -1,22 +1,21 @@
 # Integration Guide
 
-## Self-service local CLI
+## Local CLI
 
-```bash
-python -m pip install "git+https://github.com/AETHERXGLOBAL/reprocert.git@v1"
-reprocert init --github-actions
-reprocert doctor
-reprocert run reprocert.yml -o certificate.json
+Start in an empty directory with a Python 3.11–3.14 virtual environment activated.
+
+```sh
+python -m pip install "aetherx-reprocert==1.1.0"
+reprocert init command --github-actions
+reprocert doctor --strict-outputs
+reprocert run reprocert.yml --strict-outputs -o certificate.json
 reprocert verify certificate.json --claim reprocert.yml --evidence-root .
 reprocert inspect certificate.json --json
 ```
 
-The init command supports `pytest`, `command`, and `benchmark` profiles. It refuses to overwrite existing generated files unless `--force` is supplied.
+Choose `pytest` or `benchmark` instead of `command` if you need a report. Review the [migration guide](RUN_OUTPUTS.md) before updating existing projects. The producer must write generated files inside `REPROCERT_OUTPUT_DIR`. A string path can read a file from an earlier run.
 
-For the benchmark and pytest profiles in this source revision, see
-[Evidence produced by a run](RUN_OUTPUTS.md). A producer must write its
-declared outputs into a fresh directory on each invocation. The released
-1.0.0 runner cannot execute claims using the new output syntax.
+Review all generated files before committing them. `init` only replaces existing files when explicitly called with `--force`.
 
 ## Multi-claim suite
 
@@ -42,23 +41,31 @@ expected: 0
 
 ## GitHub Action
 
+For the generated command example, save this as a workflow or adapt the steps to an existing job. Install any project-specific dependencies before running your claim.
+
 ```yaml
+name: Verify claim
+on: [pull_request]
 permissions:
   contents: read
-
-steps:
-  - uses: actions/checkout@v7
-
-  - uses: AETHERXGLOBAL/reprocert@v1
-    id: reprocert
-    with:
-      claim: path/to/claim.yml
-      certificate: reprocert-certificate.json
-
-  - run: |
-      echo "Verdict: ${{ steps.reprocert.outputs.verdict }}"
-      echo "Digest: ${{ steps.reprocert.outputs.certificate-digest }}"
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: AETHERXGLOBAL/reprocert@e308e98bd07e577870f78ee968205047ad256516
+        id: reprocert
+        with:
+          claim: reprocert.yml
+          certificate: reprocert-certificate.json
+      - run: |
+          echo "Verdict: ${{ steps.reprocert.outputs.verdict }}"
+          echo "Digest: ${{ steps.reprocert.outputs.certificate-digest }}"
 ```
+
+The commit above pins [v1.1.0](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0). To follow the protected stable branch, use `AETHERXGLOBAL/reprocert@v1`. The CLI's `--strict-outputs` flag applies to the command you run locally. The Action enforces the declarations in its claim and has no separate strict-mode input.
 
 ## Custom attestation predicate
 
@@ -87,10 +94,7 @@ Producer authentication is provider-specific and remains separate from local Rep
 
 ## Generated workflow and failure evidence
 
-Use the generated workflow with a reviewed Action revision supporting run
-outputs. The published v1.0.0 Action does not support these new templates.
-Before the major channel includes this change, use the exact reviewed
-candidate commit in an isolated test, or wait for the release.
+The generated benchmark and pytest workflows use `@v1`. If you use a pinned 1.0.0 Action, update the pin before introducing `output` entries. See [version selection](COMPATIBILITY.md#choosing-an-action-reference).
 
 The Action stages a new certificate, checks the process status, claim,
 certificate and files, and exposes a digest only for that invocation.
@@ -106,9 +110,4 @@ certificate excerpts for private data before enabling artifact uploads.
 
 ## Release checks for source changes
 
-The initial stable release was published on 8 October 2026. Historical
-pre-publication checks requiring its absence now verify the authorized
-tag and channel commit, published GitHub release, available PyPI wheel
-and source distribution, protected branches, and active release rulesets.
-An unexpected channel move or an unavailable record fails these checks.
-The publisher and its authorization requirements have not changed.
+The [release guard](../.github/scripts/check_published_v1.py) checks both stable tags and source commits, GitHub release IDs, the PyPI wheel and source archive hashes, the protected channel and the release rulesets. Publication and channel promotion are separate decisions. See [publishing](PUBLISHING.md).

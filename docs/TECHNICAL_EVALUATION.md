@@ -2,7 +2,7 @@
 
 **Purpose:** give an external engineer one bounded, independently runnable path from public installation to machine-readable evidence in roughly 5–10 minutes.
 
-**Status:** Public Stable v1.0.0 evaluation path. This evaluation pack does not create an endorsement, security certification, universal production-suitability guarantee, or independent-adoption claim.
+This evaluation pairs the [1.1.0 PyPI distribution](https://pypi.org/project/aetherx-reprocert/1.1.0/) with the tests from [the exact release](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0). Each version must use its own test checkout. The [evaluation workflow](../.github/workflows/technical-evaluation.yml) also retains the historical 1.0.0 pair.
 
 ## What this evaluation exercises
 
@@ -17,26 +17,20 @@ It is intentionally narrow. It demonstrates the claim-to-evidence workflow; it d
 
 ## 1. Clean evaluator environment
 
-Requirements:
-
-- Git;
-- Python 3.11+;
-- network access to GitHub and PyPI for acquisition only.
+Use Git, Python 3.11–3.14 and a POSIX shell for the commands below. The acquisition steps require access to GitHub and PyPI. Review the checkout before running its tests.
 
 ```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/AETHERXGLOBAL/reprocert.git
+git clone --depth 1 --branch v1.1.0 https://github.com/AETHERXGLOBAL/reprocert.git
 cd reprocert
-test "$(git rev-parse HEAD)" = 1b471deafc747909fb419a05048546bc74bd4c29 || exit 1
+test "$(git rev-parse HEAD)" = e308e98bd07e577870f78ee968205047ad256516 || exit 1
 
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install "aetherx-reprocert==1.0.0" pytest
-
-reprocert --help >/dev/null
+python -m pip install "aetherx-reprocert==1.1.0" "pytest>=8.3,<10"
+test "$(reprocert --version)" = "reprocert 1.1.0" || exit 1
 ```
 
-The command under evaluation is the installed public distribution, not an editable installation of the checkout.
+Use the installed distribution throughout. An editable install of this checkout would change the code under evaluation.
 
 ## 2. Execute the bounded evaluation
 
@@ -47,19 +41,13 @@ reprocert pytest \
   -- -q
 ```
 
-Expected top-level outcome on a healthy supported environment:
+A successful suite gives `ReproCert verdict: PASS`. The native adapter writes `.reprocert-pytest-claim.json` and stores JUnit XML under a directory created for this run. Print the exact evidence paths from the certificate.
 
-```text
-PASS
+```bash
+python -c "import json, pathlib; data = json.loads(pathlib.Path('technical-evaluation-certificate.json').read_bytes()); print(*[r['path'] for r in data['evidence']])"
 ```
 
-The adapter also writes:
-
-```text
-.reprocert-pytest-claim.json
-.reprocert-pytest-junit.xml
-technical-evaluation-certificate.json
-```
+In 1.1.0, expect `reprocert-run-<id>/.reprocert-pytest-junit.xml`. Version 1.0.0 wrote the XML in the project root.
 
 ## 3. Verify the produced certificate
 
@@ -78,7 +66,7 @@ For a reproducible evaluation record, retain or attach:
 
 - `technical-evaluation-certificate.json`;
 - `.reprocert-pytest-claim.json`;
-- `.reprocert-pytest-junit.xml`;
+- the JUnit file at its recorded relative path, including the run directory
 - Python version;
 - `reprocert` package version;
 - repository commit SHA used for the evaluation.

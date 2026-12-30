@@ -1,18 +1,14 @@
 # Publishing ReproCert
 
-## Package identity
+## Current release
 
-PyPI package name:
+```sh
+python -m pip install "aetherx-reprocert==1.1.0"
+```
 
-aetherx-reprocert
+[GitHub v1.1.0](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0) and the [PyPI files for 1.1.0](https://pypi.org/project/aetherx-reprocert/1.1.0/#files) correspond to commit [`e308e98bd07e577870f78ee968205047ad256516`](https://github.com/AETHERXGLOBAL/reprocert/commit/e308e98bd07e577870f78ee968205047ad256516). [Release run #52706034407](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706034407) built the distributions and published them through PyPI Trusted Publishing.
 
-Recommended reproducible current stable install:
-
-~~~bash
-python -m pip install "aetherx-reprocert==1.0.0"
-~~~
-
-Current immutable [GitHub Release `v1.0.0`](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.0.0) and exact [public PyPI package `1.0.0`](https://pypi.org/project/aetherx-reprocert/1.0.0/) were published via [successful release workflow](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/37844876488). The [public consumer proof](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/37846420495) exercised exact PyPI 1.0.0 and the public `@v1` Action, not editable candidate source. Newer releases require their own independent gate; do not infer current stable automatically.
+[PR #48](https://github.com/AETHERXGLOBAL/reprocert/pull/48) covers consumption of the published package and the exact Action commit. The [release guard](../.github/scripts/check_published_v1.py) pins both stable releases and the approved channel source independently. See [release history](STATUS.md) for the original 1.0.0 qualification.
 
 ## Security model
 
@@ -36,28 +32,17 @@ The release workflow uses GitHub OIDC and does not require a long-lived PyPI API
 
 ## Release identity
 
-The release workflow requires the GitHub Release tag to exactly match the package version in pyproject.toml with a leading v.
-
-Current stable example:
-
-package version: `1.0.0`
-release tag: `v1.0.0`
-
-Historical Alpha example retained below: `0.2.2a1` ↔ `v0.2.2a1`.
-
-A mismatch fails before publication.
+The GitHub release tag must match the version in `pyproject.toml` with a leading `v`. For package `1.1.0`, the tag is `v1.1.0`. The [release workflow](../.github/workflows/release.yml) compares the checked-out release commit with the current `main` head before building. A mismatch stops publication.
 
 ## Stable GitHub channel
 
-The protected `v1` branch is the **current moving stable major Action/install channel**. Its initial source is the same as immutable `v1.0.0` (`1b471deafc747909fb419a05048546bc74bd4c29`), and future forward moves require independent qualification. No force pushes or deletion are allowed under active no-bypass branch ruleset #24751782.
+The protected `v1` branch follows approved stable releases. It advanced from the [original 1.0.0 source](https://github.com/AETHERXGLOBAL/reprocert/tree/v1.0.0) to the 1.1.0 source. Each forward move requires separate qualification. The release tag and PyPI version remain fixed when the branch moves.
 
-~~~bash
+```sh
 python -m pip install "git+https://github.com/AETHERXGLOBAL/reprocert.git@v1"
-~~~
+```
 
-For the immutable current release, prefer pinning `v1.0.0` or exact PyPI `==1.0.0` instead of a moving branch.
-
-**Historical supported Alpha:** `v0.2.2a1` is immutable; the protected movable `v0.2` branch remains a rollback/legacy channel, not the current stable default.
+Use this install only when you want to follow the branch. For repeatable deployments, pin the PyPI version or [the exact Action commit](INTEGRATION_GUIDE.md#github-action). The `v0.2` branch remains available for historical Alpha reproduction.
 
 ## First published release
 

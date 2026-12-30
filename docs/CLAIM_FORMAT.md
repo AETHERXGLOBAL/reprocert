@@ -35,8 +35,9 @@ spec:
 
 Paths must remain within the declared working directory. In this example,
 `results.json` is an existing input such as `{"value": 7}`. For a generated file,
-the 1.1.0 candidate adds `- output: results.json` and a separate output
-directory for the producer. See [run outputs](RUN_OUTPUTS.md).
+use `- output: results.json` with ReproCert 1.1.0. Write the file under
+`REPROCERT_OUTPUT_DIR` and keep the check's `source.path` as `results.json`.
+See [run outputs](RUN_OUTPUTS.md) for the full example and strict checks.
 
 ## Observation source types
 
