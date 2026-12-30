@@ -1,0 +1,27 @@
+[
+  {
+    "path": "README.md",
+    "size": 1988,
+    "sha256": "1750b8c0958a6079286ce7279c09d4c271383a8651fd33e6e01a52f6042b2398"
+  },
+  {
+    "path": "record.json",
+    "size": 1727,
+    "sha256": "6be1da0803cca7ec29c4db99563f5c73c18745c9d8ee3ea9428b3ab0c6b69d6c"
+  },
+  {
+    "path": "previous-push.json",
+    "size": 3411,
+    "sha256": "eef33bd5fd3220a4cbbfe83a0d1697b4827acca1af31110a94588119bf7317b8"
+  },
+  {
+    "path": "checks.json",
+    "size": 4390,
+    "sha256": "2d7a10427947b57a75a6795000927b009a1f6de3a0697d785dc062b17e7b5f9d"
+  },
+  {
+    "path": "explicit-check.py",
+    "size": 3575,
+    "sha256": "a849b0ca85187f50bc1d6e99e7833226ebe1e96144aaadc1f0570c55339543b2"
+  }
+]

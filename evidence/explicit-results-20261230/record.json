@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-30",
+  "repository": "reprocert",
+  "pr": "https://github.com/AETHERXGLOBAL/reprocert/pull/51",
+  "base": "0d40621f259f3e469f066445fd591b2b7b1671de",
+  "reviewed_head": "7dd04ce1942e75575e66d505e6628bb5a00fe032",
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/first-run.yml",
+      "size": 2714,
+      "sha": "f721c62b4bed4f80895026be0c11978e14a68ad3",
+      "sha256": "f8cafef8e60a44f93b304528a361592731a08bc5d57391b0900dddddec663814"
+    }
+  ],
+  "original_record": "https://github.com/AETHERXGLOBAL/reprocert/tree/71e804f432699971fb37498da1c15ccb4755e10d/evidence/independent-evaluation-20261230",
+  "environment": "Local Linux x86_64, Python 3.12.16, PyYAML 6.0.3. GitHub web issue chooser for initial UI observations.",
+  "public_call": "https://github.com/AETHERXGLOBAL/reprocert/issues/7",
+  "pinned_after_reload": true,
+  "public_issue_submitted": false,
+  "initial_observation": "The blank issue dialog showed PASS for the claim and Verified for certificate verification before any input.",
+  "test_command": "python3 explicit-check.py reprocert /path/to/checkout",
+  "previous_result": {
+    "exit": 1,
+    "reason": "AssertionError: A blank form must not preselect an outcome"
+  },
+  "changed_result": {
+    "exit": 0,
+    "stdout": "{\"repository\": \"reprocert\", \"version\": \"1.1.0\", \"form\": \"first-run.yml\", \"fields\": 7, \"no_initial_verdict\": \"PASS\", \"local_schema\": \"PASS\", \"routing\": \"PASS\", \"early_stop_option\": \"PASS\", \"scope\": \"Local YAML and link assertions. Live form submission excluded.\"}\n"
+  },
+  "scope": "Structural regression check, first-run field review and prior integration jobs. No product execution or external user attribution."
+}
