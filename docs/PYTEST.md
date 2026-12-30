@@ -28,10 +28,21 @@ This prevents a normal test failure from being mislabeled as an infrastructure/e
 The adapter writes:
 
 - `.reprocert-pytest-claim.json` — the explicit generated claim;
-- `.reprocert-pytest-junit.xml` by default — pytest's JUnit evidence;
+- `reprocert-run-<id>/.reprocert-pytest-junit.xml` by default in this
+  source revision — pytest's JUnit evidence for this invocation;
 - the certificate path selected with `--output`.
 
-The generated claim can be supplied to `reprocert verify`.
+Supply the generated claim to `reprocert verify` and pass the working
+directory as `--evidence-root`. The published v1.0.0 adapter used a fixed
+JUnit file. With output support, `--junit reports/tests.xml` selects a
+path inside the new run directory. Find the actual file in the certificate's
+`evidence` array. Keep the claim before rerunning with different arguments.
+
+To migrate an existing `reprocert init pytest` claim, use
+`- output: reprocert-junit.xml` in `spec.evidence`. Change the argv element
+after `--junitxml` to `"${REPROCERT_OUTPUT_DIR}/reprocert-junit.xml"`.
+Keep both JUnit checks pointed at `reprocert-junit.xml`.
+See [Evidence produced by a run](RUN_OUTPUTS.md) for compatibility and limits.
 
 ## Boundary
 

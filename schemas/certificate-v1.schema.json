@@ -7,6 +7,16 @@
   "properties": {
     "apiVersion": {"const": "reprocert.dev/certificate/v1"},
     "kind": {"const": "ReproCertCertificate"},
+    "run": {
+      "type": "object",
+      "properties": {
+        "output_directory": {
+          "type": "string",
+          "description": "Fresh directory relative to the working directory, for claims declaring run outputs.",
+          "pattern": "^reprocert-run-[a-z0-9_]+$"
+        }
+      }
+    },
     "verdict": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", "ERROR"]},
     "integrity": {"type":"object","required":["algorithm","canonicalization","certificate_sha256"],"properties":{"algorithm":{"const":"sha256"},"canonicalization":{"const":"JSON_SORTED_KEYS_UTF8_V1"},"certificate_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}}
   },

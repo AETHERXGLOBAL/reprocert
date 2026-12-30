@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import json
+import stat
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
 from .certificate import seal_certificate
-from .claim import Claim, validate_claim
+from .claim import OUTPUT_ARGUMENT, Claim, validate_claim
 from .runner import run_claim
 
 
@@ -23,6 +25,7 @@ def run_pytest_adapter(
     junit_rel = Path(junit_path)
     if junit_rel.is_absolute() or ".." in junit_rel.parts:
         raise ValueError("pytest JUnit path must stay inside the working directory")
+    junit_path = junit_rel.as_posix()
 
     generated_claim = workdir / ".reprocert-pytest-claim.json"
 
@@ -32,7 +35,7 @@ def run_pytest_adapter(
         "pytest",
         *pytest_args,
         "--junitxml",
-        junit_path,
+        OUTPUT_ARGUMENT + junit_path,
     ]
 
     raw: dict[str, Any] = {
@@ -46,7 +49,7 @@ def run_pytest_adapter(
         "spec": {
             "command": command,
             "accepted_exit_codes": [0, 1],
-            "evidence": [junit_path],
+            "evidence": [{"output": junit_path}],
             "checks": [
                 {
                     "id": "pytest-failures",
@@ -73,10 +76,18 @@ def run_pytest_adapter(
     }
 
     validate_claim(raw)
-    generated_claim.write_text(
-        json.dumps(raw, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
+    # The adapter owns a generated regular file, never a link to another file.
+    try:
+        current = generated_claim.lstat()
+    except FileNotFoundError:
+        pass
+    else:
+        if not stat.S_ISREG(current.st_mode) or current.st_nlink != 1:
+            raise ValueError("The generated pytest claim must be a private regular file.")
+    with tempfile.TemporaryDirectory(dir=workdir) as staging:
+        staged = Path(staging) / "claim.json"
+        staged.write_text(json.dumps(raw, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        staged.replace(generated_claim)
 
     certificate = run_claim(Claim(raw=raw, path=generated_claim))
     certificate.setdefault("metadata", {})["adapter"] = "pytest-native"

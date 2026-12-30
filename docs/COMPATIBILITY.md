@@ -1,6 +1,13 @@
 # ReproCert Compatibility Contract
 
-Status: **V1 CANDIDATE CONTRACT — NOT YET A PUBLIC STABLE RELEASE**
+**Public version 1.0.0 · Source candidate 1.1.0**
+
+### Migration for existing consumers
+
+- Use an isolated checkout and unique certificate destination when running the published 1.0.0 package. Its file evidence can refer to pre-existing files.
+- The 1.1.0 candidate adds per-invocation outputs and optional CLI preflight. Explicitly migrate generated reports. String paths still denote inputs. The exact 1.0.0 benchmark and pytest templates stop with ERROR if an earlier result exists.
+- The native pytest adapter now resolves `--junit` inside the new run directory. Update consumers to use the recorded evidence path. The generated claim path remains shared, so use a separate working directory per concurrent adapter. Retain the corresponding claim with each certificate.
+- New output claims require a compatible runner and verifier. To roll back, preserve existing evidence, use the prior claims and run 1.0.0 in a fresh directory. See [migration steps](RUN_OUTPUTS.md).
 
 ## Product version and wire format are separate contracts
 

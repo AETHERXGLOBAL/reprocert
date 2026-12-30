@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/v1-public-consumer-qualification.yml'
+      - 'examples/try_reprocert.py'
   workflow_dispatch:
 
 permissions:
@@ -21,6 +22,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
+      - name: Check out only the self-contained example
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: examples/try_reprocert.py
+          sparse-checkout-cone-mode: false
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
@@ -37,6 +44,9 @@ jobs:
 
           assert importlib.metadata.version("aetherx-reprocert") == "1.0.0"
           assert reprocert.__version__ == "1.0.0"
+
+      - name: Exercise the documented demo with the released PyPI package
+        run: python examples/try_reprocert.py
 
       - name: Zero-contact public-package consumer and tamper rejection
         shell: bash

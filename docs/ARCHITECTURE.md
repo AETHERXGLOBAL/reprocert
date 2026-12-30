@@ -22,6 +22,7 @@ claim.yml / claim.json
 
 - `claim.py` — claim parsing and validation;
 - `runner.py` — bounded execution, evidence resolution, check adjudication;
+- `outputs.py` — [per-run file paths and output validation](RUN_OUTPUTS.md);
 - `certificate.py` — canonical certificate sealing;
 - `verification.py` — offline consistency and evidence verification;
 - `environment.py` — runtime metadata capture;
