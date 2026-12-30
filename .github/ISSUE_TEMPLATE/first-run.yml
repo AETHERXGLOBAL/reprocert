@@ -1,0 +1,78 @@
+name: First run or independent evaluation
+description: Share a first result, a setup failure or a reason ReproCert did not fit your project.
+title: "[First run] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share the original result before troubleshooting. Negative and incomplete results are welcome.
+        [Try a pytest workload](https://github.com/AETHERXGLOBAL/reprocert/issues/7) or [ask for integration help](https://github.com/AETHERXGLOBAL/reprocert/issues/new?template=adoption.yml).
+        This issue is public. Omit credentials, private paths, raw logs, XML, certificates and customer data.
+        For security-sensitive findings, follow [the security policy](https://github.com/AETHERXGLOBAL/reprocert/blob/main/SECURITY.md).
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Workload and relationship
+      description: What did you try to establish? Who chose and ran the workload? Mention any affiliation or prior help. Give a shareable revision or a non-sensitive description.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment and install route
+      description: Include the requested or installed ReproCert version, OS and Python version.
+      placeholder: "ReproCert 1.1.0 from PyPI, Python 3.12, Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: textarea
+    id: first_attempt
+    attributes:
+      label: First attempt
+      description: Give the redacted command, expected result, actual result and any exit codes. Where did you stop? Separate any retries.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Claim verdict
+      options:
+        - PASS
+        - FAIL
+        - INCONCLUSIVE
+        - ERROR
+        - No verdict produced
+    validations:
+      required: true
+
+  - type: dropdown
+    id: verification
+    attributes:
+      label: Certificate verification
+      description: A valid certificate can record a failed claim.
+      options:
+        - Verified
+        - Rejected
+        - Could not complete
+        - Did not run
+    validations:
+      required: true
+
+  - type: textarea
+    id: findings
+    attributes:
+      label: What would you keep or change?
+      description: Describe a confusing result, a missed case, or how this compares with your existing workflow. An optional public run link can help someone reproduce the result.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public evidence
+      options:
+        - label: I have removed sensitive information and understand this public report may be referenced with its original outcome.
+          required: true

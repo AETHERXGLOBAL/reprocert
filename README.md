@@ -46,6 +46,8 @@ To see what happens when a file changes, run `python examples/try_reprocert.py` 
 
 **Upgrading from 1.0.0?** [Migrate generated reports](docs/RUN_OUTPUTS.md) by declaring each one as an `output` and writing it under `REPROCERT_OUTPUT_DIR`. Existing string paths can still read older files. A separate directory prevents accidental reuse of a previous report. A producer can still copy old data into a new file.
 
+**Already use pytest?** [Try one test you maintain](https://github.com/AETHERXGLOBAL/reprocert/issues/7) in a disposable checkout. Can you still verify the record when a test fails? [Share your first result](https://github.com/AETHERXGLOBAL/reprocert/issues/new?template=first-run.yml) or [leave a short redacted note](https://github.com/AETHERXGLOBAL/reprocert/issues/17) if setup stopped early. No CI change is needed.
+
 ## Why developers use it
 
 Technical claims often live in README text, benchmark screenshots, CI logs or one-off scripts. ReproCert turns the claim and its evidence path into something another developer can execute and verify.
