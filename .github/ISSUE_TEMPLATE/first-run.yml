@@ -35,29 +35,19 @@ body:
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: verdict
     attributes:
       label: Claim verdict
-      options:
-        - PASS
-        - FAIL
-        - INCONCLUSIVE
-        - ERROR
-        - No verdict produced
+      description: Enter the observed result (PASS, FAIL, INCONCLUSIVE or ERROR). If the run produced none, enter No verdict produced.
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: verification
     attributes:
       label: Certificate verification
-      description: A valid certificate can record a failed claim.
-      options:
-        - Verified
-        - Rejected
-        - Could not complete
-        - Did not run
+      description: Enter Verified, Rejected, Could not complete or Did not run. A valid certificate can record a failed claim.
     validations:
       required: true
 
