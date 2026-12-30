@@ -1,0 +1,241 @@
+........................................................................ [ 91%]
+.......                                                                  [100%]
+==================================== PASSES ====================================
+____________ test_benchmark_replays_never_reuse_a_prior_measurement ____________
+----------------------------- Captured stdout call -----------------------------
+ReproCert initialized: benchmark
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert verdict: INCONCLUSIVE
+Certificate: TEMP/test_benchmark_replays_never_r0/clean-skip.json
+Digest: d8d5c2d93ff24bcc69c227c65f17b06ab0092ee49f1078140b51daae71ed4f7e
+Check the certificate diagnostics. Write declared outputs under REPROCERT_OUTPUT_DIR (reprocert-run-n_z6vthv).
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ReproCert verdict: PASS
+Certificate: TEMP/test_benchmark_replays_never_r0/fresh.json
+Digest: f42770363b7f1514eada66c0d903e7f191a3be378f0cb5de3c4a8926b8d492c0
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-il8rsz4j/benchmark.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ReproCert verdict: INCONCLUSIVE
+Certificate: TEMP/test_benchmark_replays_never_r0/reuse-skip.json
+Digest: f0f4b4b990afbeb21693b8ec0fe078b306afb0fd2d0f8d3aaaa0b88938219498
+Check the certificate diagnostics. Write declared outputs under REPROCERT_OUTPUT_DIR (reprocert-run-qa4oh0qs).
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ReproCert verdict: PASS
+Certificate: TEMP/test_benchmark_replays_never_r0/same-bytes.json
+Digest: c0c8651d0b70c89b32b30524779ed0b2b75b2af2d110b4c3d88ab7b4c9de49bb
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-e3mal2ap/benchmark.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ReproCert verdict: FAIL
+Certificate: TEMP/test_benchmark_replays_never_r0/over-limit.json
+Digest: 1ac6e2b052c94625d90aa4a47417a6a06603594bfaf0964b6d6bc2eaab2a8fba
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-af77gbms/benchmark.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ReproCert verdict: ERROR
+Certificate: TEMP/test_benchmark_replays_never_r0/process-error.json
+Digest: 962932a8f16e7ddbb04ed55ac0b9844f936ccf2ecf98dc2dc05176e1a897d860
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- FAIL: evidence:reprocert-run-il8rsz4j/benchmark.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-e3mal2ap/benchmark.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+_________ test_verify_rejects_incomplete_or_malformed_resealed_records _________
+----------------------------- Captured stdout call -----------------------------
+ReproCert initialized: benchmark
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert verdict: PASS
+Certificate: TEMP/test_verify_rejects_incomplete0/cert.json
+Digest: 1c68fd7585f90a9a241e9b5268e83053e8335ff076727f4432f610e12a0c92de
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-l83n8pld/benchmark.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- FAIL: checks
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- FAIL: run
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- FAIL: verdict
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- FAIL: evidence
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- FAIL: claim
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- FAIL: checks
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- FAIL: evidence
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+_________ test_pytest_accepted_exit_without_new_junit_is_inconclusive __________
+----------------------------- Captured stdout call -----------------------------
+ReproCert initialized: pytest
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert verdict: INCONCLUSIVE
+Certificate: TEMP/test_pytest_accepted_exit_with0/reprocert-junit.xml.json
+Digest: fe222e257da7f3f8dc3fba05e35a483e563b1792a6ac89ba4875d1eca06dc5ba
+Check the certificate diagnostics. Write declared outputs under REPROCERT_OUTPUT_DIR (reprocert-run-qk40k4is).
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ReproCert verdict: INCONCLUSIVE
+Certificate: TEMP/test_pytest_accepted_exit_with0/.reprocert-pytest-junit.xml.json
+Digest: b99035d4a95759f302858e0488c87b8c0f57ec996d82ffeed8754b52bebfb4f8
+Check the certificate diagnostics. Write declared outputs under REPROCERT_OUTPUT_DIR (reprocert-run-h21h40hi).
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+________ test_doctor_warns_for_legacy_scaffolds_without_rewriting_them _________
+----------------------------- Captured stdout call -----------------------------
+ReproCert initialized: benchmark
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert initialized: pytest
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+=========================== short test summary info ============================
+PASSED tests/test_action_freshness.py::test_action_does_not_reuse_a_passing_certificate_on_invalid_claim
+PASSED tests/test_action_freshness.py::test_failed_benchmark_preserves_its_report_and_still_fails
+PASSED tests/test_adoption.py::test_accepted_exit_code_can_still_produce_fail
+PASSED tests/test_adoption.py::test_exit_code_contracts_cannot_be_ambiguous
+PASSED tests/test_adoption.py::test_mutable_container_tag_is_rejected
+PASSED tests/test_adoption.py::test_container_command_is_hardened
+PASSED tests/test_adoption.py::test_policy_is_separate_from_certificate_verdict
+PASSED tests/test_adoption.py::test_pytest_adapter_passes_and_verifies
+PASSED tests/test_adoption.py::test_pytest_test_failure_is_fail_not_error
+PASSED tests/test_freshness_contract.py::test_benchmark_replays_never_reuse_a_prior_measurement
+PASSED tests/test_freshness_contract.py::test_verify_rejects_incomplete_or_malformed_resealed_records
+PASSED tests/test_freshness_contract.py::test_pytest_accepted_exit_without_new_junit_is_inconclusive
+PASSED tests/test_freshness_contract.py::test_doctor_warns_for_legacy_scaffolds_without_rewriting_them
+PASSED tests/test_release_workflow.py::test_release_workflow_uses_live_github_expression
+PASSED tests/test_reprocert.py::test_pass_and_verify
+PASSED tests/test_reprocert.py::test_fail_is_claim_failure_not_execution_error
+PASSED tests/test_reprocert.py::test_missing_evidence_is_inconclusive
+PASSED tests/test_reprocert.py::test_nonzero_process_is_error
+PASSED tests/test_reprocert.py::test_tamper_detected
+PASSED tests/test_reprocert.py::test_path_escape_rejected
+PASSED tests/test_reprocert.py::test_certificate_json_roundtrip
+PASSED tests/test_run_outputs.py::test_output_declarations_are_explicit_and_unambiguous
+PASSED tests/test_run_outputs.py::test_original_v1_templates_refuse_a_prior_report[pytest]
+PASSED tests/test_run_outputs.py::test_original_v1_templates_refuse_a_prior_report[benchmark]
+PASSED tests/test_run_outputs.py::test_string_evidence_can_still_describe_an_existing_input[reprocert.dev/v1]
+PASSED tests/test_run_outputs.py::test_string_evidence_can_still_describe_an_existing_input[reprocert.dev/v1alpha1]
+PASSED tests/test_run_outputs.py::test_parallel_outputs_and_static_inputs_in_a_subdirectory
+PASSED tests/test_run_outputs.py::test_unsafe_outputs_are_never_observed[target.hardlink_to(source)]
+PASSED tests/test_run_outputs.py::test_unsafe_outputs_are_never_observed[target.symlink_to(source)]
+PASSED tests/test_run_outputs.py::test_unsafe_outputs_are_never_observed[directory.rename('moved'); directory.symlink_to(Path.cwd(), target_is_directory=True)]
+PASSED tests/test_run_outputs.py::test_unsafe_outputs_are_never_observed[target.mkdir()]
+PASSED tests/test_run_outputs.py::test_offline_verification_binds_declared_paths
+PASSED tests/test_run_outputs.py::test_container_uses_the_mounted_output_path
+PASSED tests/test_self_service.py::test_init_command_profile_is_immediately_runnable
+PASSED tests/test_self_service.py::test_init_auto_detects_pytest_and_generated_claim_runs
+PASSED tests/test_self_service.py::test_init_can_generate_github_actions_workflow
+PASSED tests/test_self_service.py::test_init_refuses_overwrite_without_force
+PASSED tests/test_self_service.py::test_init_force_replaces_existing_scaffold
+PASSED tests/test_self_service.py::test_doctor_passes_for_initialized_project
+PASSED tests/test_self_service.py::test_doctor_fails_for_invalid_claim
+PASSED tests/test_v02.py::test_junit_metrics_are_aggregated
+PASSED tests/test_v02.py::test_junit_dtd_and_entities_are_rejected
+PASSED tests/test_v02.py::test_junit_source_can_drive_a_claim
+PASSED tests/test_v02.py::test_invalid_junit_metric_is_rejected
+PASSED tests/test_v02.py::test_suite_runs_multiple_claims_and_preserves_fail
+PASSED tests/test_v02.py::test_suite_path_traversal_is_rejected
+PASSED tests/test_v02.py::test_attestation_predicate_is_privacy_minimized
+PASSED tests/test_v1_contract.py::test_stable_claim_emits_stable_certificate
+PASSED tests/test_v1_contract.py::test_v1_reads_legacy_alpha_claim_without_rewriting_it
+PASSED tests/test_v1_contract.py::test_v1_verifier_accepts_legacy_alpha_certificate
+PASSED tests/test_v1_contract.py::test_stable_and_legacy_policy_versions_are_accepted
+PASSED tests/test_v1_contract.py::test_stable_and_legacy_suite_versions_are_accepted
+PASSED tests/test_v1_contract.py::test_init_generates_stable_v1_contract
+PASSED tests/test_v1_contract.py::test_stable_schema_files_match_stable_api_versions
+PASSED tests/test_v1_destruction.py::test_claim_near_miss_versions_are_rejected[reprocert.dev/v1beta1]
+PASSED tests/test_v1_destruction.py::test_claim_near_miss_versions_are_rejected[reprocert.dev/v1alpha2]
+PASSED tests/test_v1_destruction.py::test_claim_near_miss_versions_are_rejected[reprocert.dev/v2]
+PASSED tests/test_v1_destruction.py::test_claim_near_miss_versions_are_rejected[reprocert.dev/V1]
+PASSED tests/test_v1_destruction.py::test_claim_near_miss_versions_are_rejected[reprocert.dev/v1/]
+PASSED tests/test_v1_destruction.py::test_unknown_resealed_certificate_version_is_rejected
+PASSED tests/test_v1_destruction.py::test_wrong_claim_identity_cannot_verify
+PASSED tests/test_v1_destruction.py::test_valid_digest_cannot_launder_evidence_path_escape
+PASSED tests/test_v1_destruction.py::test_policy_pass_never_rewrites_failed_certificate_verdict
+PASSED tests/test_v1_destruction.py::test_policy_near_miss_versions_are_rejected[reprocert.dev/policy/v1beta1]
+PASSED tests/test_v1_destruction.py::test_policy_near_miss_versions_are_rejected[reprocert.dev/policy/v2]
+PASSED tests/test_v1_destruction.py::test_suite_near_miss_versions_are_rejected[reprocert.dev/suite/v1beta1]
+PASSED tests/test_v1_destruction.py::test_suite_near_miss_versions_are_rejected[reprocert.dev/suite/v2]
+PASSED tests/test_v1_destruction.py::test_stable_suite_can_execute_legacy_alpha_claim
+PASSED tests/test_v1_destruction.py::test_integrity_verification_does_not_claim_producer_authentication
+PASSED tests/test_v1_destruction_b.py::test_alpha_to_stable_version_flip_changes_identity_and_breaks_binding
+PASSED tests/test_v1_destruction_b.py::test_resealed_certificate_never_becomes_producer_authentication
+PASSED tests/test_v1_destruction_b.py::test_policy_pass_cannot_launder_resealed_certificate_into_authentication
+PASSED tests/test_v1_destruction_b.py::test_final_source_identity_exactly_matches_final_release_tag
+PASSED tests/test_v1_destruction_b.py::test_generated_stable_workflow_never_downgrades_to_alpha_channel
+PASSED tests/test_v1_destruction_b.py::test_release_workflow_remains_bound_to_tag_version_and_current_main
+PASSED tests/test_v1_release_control.py::test_release_workflow_binds_tag_version_and_main_source
+PASSED tests/test_v1_release_control.py::test_release_workflow_uses_trusted_publishing_and_pinned_actions
+PASSED tests/test_v1_release_control.py::test_final_source_identity_is_stable_but_not_publication_by_itself
+PASSED tests/test_v1_release_control.py::test_action_contract_remains_stable_and_bounded
+79 passed in 32.34s

@@ -1,0 +1,13 @@
+ReproCert verdict: FAIL
+Certificate: negative.json
+Digest: ac0d263d561da19f1c76550e9ed8dfeffa0f714ed0bbdd8b8802ea1e2a40e2a9
+Expected FAIL with only six matches. Exit 1
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:check.py
+- PASS: evidence:job.json
+- PASS: evidence:reprocert-run-4pzimkdh/observations.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.

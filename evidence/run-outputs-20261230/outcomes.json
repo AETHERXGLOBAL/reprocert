@@ -1,0 +1,83 @@
+{
+  "source_head": "ce6907bf69e4af6898f67f32fb4749e1d736af0e",
+  "source_tree_from_git_entries": "f33a8c30545bd390643d2f8aaab757573d12e854",
+  "tested_merge": "cb2f3071d9c343a014599a08374fe640e69ab09d",
+  "source_tree_compared_to_test_merge": true,
+  "retention": "Retain on the dedicated GitHub evidence branch with the PR history. Use the commit links in the PR for durable access. Hosted runner logs may expire.",
+  "access": "Public repository. Sanitized excerpts and disposable project test data only. No credentials or private workloads required for replay.",
+  "classification": "Engineering evidence, pending review. No release or independent acceptance.",
+  "exit_status_note": "Exit values for successful direct gates follow from successful shell steps with failure propagation. Expected internal negative outcomes are checked separately. Workflow summaries report conclusions, not inferred process codes for every subprocess.",
+  "final": {
+    "local": {
+      "pytest_exit": 0,
+      "passed": 80,
+      "baseline_failures": 4,
+      "baseline_pytest_exit": 1
+    },
+    "docker": {
+      "job_id": 163101318304,
+      "outputs": [
+        [
+          "new",
+          "PASS",
+          0
+        ],
+        [
+          "same-bytes",
+          "PASS",
+          0
+        ],
+        [
+          "absent",
+          "INCONCLUSIVE",
+          3
+        ]
+      ],
+      "verify_exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "replay": {
+      "positive": {
+        "matches": 7,
+        "exit": 0,
+        "verify_exit": 0
+      },
+      "controlled_removal": {
+        "matches": 6,
+        "exit": 1,
+        "verify_exit": 0
+      }
+    },
+    "unresolved": [
+      "custom static paths need explicit migration",
+      "producer identity and measurement authenticity remain separate questions"
+    ]
+  },
+  "prior_failures": [
+    {
+      "id": 52700230067,
+      "job": "Pre-release public identity remains absent",
+      "excerpt": [
+        "##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "id": 52700230191,
+      "job": "Live release/channel/governance destruction",
+      "excerpt": [
+        "premature public v1 branch",
+        "##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "id": 52700230069,
+      "job": "Stable release control plane",
+      "excerpt": [
+        "##[error]Process completed with exit code 1."
+      ]
+    }
+  ]
+}

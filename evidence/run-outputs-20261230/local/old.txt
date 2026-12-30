@@ -1,0 +1,66 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_benchmark_replays_never_reuse_a_prior_measurement ____________
+rc-work/tests/test_freshness_contract.py:53: in test_benchmark_replays_never_reuse_a_prior_measurement
+    assert main(["run", str(claim), "-o", str(cert)]) == code, label
+E   AssertionError: reuse-skip
+E   assert 0 == 3
+E    +  where 0 = main(['run', 'TEMP/test_benchmark_replays_never_r0/reprocert.yml', '-o', 'TEMP/test_benchmark_replays_never_r0/reuse-skip.json'])
+----------------------------- Captured stdout call -----------------------------
+ReproCert initialized: benchmark
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert verdict: INCONCLUSIVE
+Certificate: TEMP/test_benchmark_replays_never_r0/clean-skip.json
+Digest: e5f38b0a1050b9f046cbbe66c7f5d05a1252d9cfc2ff80c5fe724ac1378e1d6f
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ReproCert verdict: PASS
+Certificate: TEMP/test_benchmark_replays_never_r0/fresh.json
+Digest: fd7b002684b50beb99a70670df3dc7b8ea36941a691ce9df8a853f2c7c522917
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: evidence:benchmark.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ReproCert verdict: PASS
+Certificate: TEMP/test_benchmark_replays_never_r0/reuse-skip.json
+Digest: 6f16e26b6a283d216ba10cdfe82c8eddee24143966a37de90deee8b4e4f3adbc
+_________ test_pytest_accepted_exit_without_new_junit_is_inconclusive __________
+rc-work/tests/test_freshness_contract.py:105: in test_pytest_accepted_exit_without_new_junit_is_inconclusive
+    assert main([*argv, "-o", str(cert)]) == 3
+E   AssertionError: assert 0 == 3
+E    +  where 0 = main(['run', 'TEMP/test_pytest_accepted_exit_with0/reprocert.yml', '-o', 'TEMP/test_pytest_accepted_exit_with0/reprocert-junit.xml.json'])
+----------------------------- Captured stdout call -----------------------------
+ReproCert initialized: pytest
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert verdict: PASS
+Certificate: TEMP/test_pytest_accepted_exit_with0/reprocert-junit.xml.json
+Digest: 0ab76b1f05b73b45c1fb9ec94ecf52746edee5bbd63f6629176127f2fddf560b
+________ test_doctor_warns_for_legacy_scaffolds_without_rewriting_them _________
+rc-work/tests/test_freshness_contract.py:123: in test_doctor_warns_for_legacy_scaffolds_without_rewriting_them
+    assert raw["spec"]["evidence"] == [{"output": name}]
+E   AssertionError: assert ['benchmark.json'] == [{'output': 'benchmark.json'}]
+E     
+E     At index 0 diff: 'benchmark.json' != {'output': 'benchmark.json'}
+E     Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+ReproCert initialized: benchmark
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+=========================== short test summary info ============================
+FAILED rc-work/tests/test_freshness_contract.py::test_benchmark_replays_never_reuse_a_prior_measurement
+FAILED rc-work/tests/test_freshness_contract.py::test_pytest_accepted_exit_without_new_junit_is_inconclusive
+FAILED rc-work/tests/test_freshness_contract.py::test_doctor_warns_for_legacy_scaffolds_without_rewriting_them
+3 failed in 1.13s

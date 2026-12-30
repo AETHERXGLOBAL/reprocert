@@ -1,0 +1,152 @@
+{
+  "apiVersion": "reprocert.dev/certificate/v1",
+  "checks": [
+    {
+      "abs_tolerance": null,
+      "expected": "fada6bf58f75a7ac943490471ef04ce4ff7c8f76",
+      "id": "candidate",
+      "observed": "fada6bf58f75a7ac943490471ef04ce4ff7c8f76",
+      "op": "eq",
+      "reason": "observed 'fada6bf58f75a7ac943490471ef04ce4ff7c8f76' eq expected 'fada6bf58f75a7ac943490471ef04ce4ff7c8f76'",
+      "source": {
+        "path": "job.json",
+        "pointer": "/head",
+        "type": "json"
+      },
+      "status": "PASS"
+    },
+    {
+      "abs_tolerance": null,
+      "expected": 163098388230,
+      "id": "job",
+      "observed": 163098388230,
+      "op": "eq",
+      "reason": "observed 163098388230 eq expected 163098388230",
+      "source": {
+        "path": "job.json",
+        "pointer": "/job_id",
+        "type": "json"
+      },
+      "status": "PASS"
+    },
+    {
+      "abs_tolerance": null,
+      "expected": "success",
+      "id": "outcome",
+      "observed": "success",
+      "op": "eq",
+      "reason": "observed 'success' eq expected 'success'",
+      "source": {
+        "path": "job.json",
+        "pointer": "/job_conclusion",
+        "type": "json"
+      },
+      "status": "PASS"
+    },
+    {
+      "abs_tolerance": null,
+      "expected": 7,
+      "id": "required-tests",
+      "observed": 6,
+      "op": "eq",
+      "reason": "observed 6 eq expected 7",
+      "source": {
+        "path": "reprocert-run-s4km008u/observations.json",
+        "pointer": "/matches",
+        "type": "json"
+      },
+      "status": "FAIL"
+    }
+  ],
+  "claim": {
+    "path": "claim.yml",
+    "sha256": "77717ed593a766edd94fde35cf41b67c9f84aa5045b3a5a780c9054fd5739c60"
+  },
+  "diagnostics": [],
+  "environment": {
+    "ci": {
+      "github_actions": false,
+      "ref": null,
+      "repository": null,
+      "run_attempt": null,
+      "run_id": null,
+      "sha": null,
+      "workflow": null
+    },
+    "dependencies": [
+      {
+        "name": "PyYAML",
+        "version": "6.0.3"
+      }
+    ],
+    "git": {
+      "commit": null,
+      "dirty": null,
+      "repository_root_detected": false
+    },
+    "platform": {
+      "machine": "x86_64",
+      "release": "6.18.64",
+      "system": "Linux"
+    },
+    "python": {
+      "executable": "python3",
+      "implementation": "CPython",
+      "version": "3.12.16"
+    }
+  },
+  "evidence": [
+    {
+      "path": "check.py",
+      "sha256": "6cfc94cbba6d042fbd7cbf47b95f4f5f19f3d616509871e1074cb9e3e741dacb",
+      "size": 999
+    },
+    {
+      "path": "job.json",
+      "sha256": "158c063e4b3e307f73e1ef51b63e380e431ccc0e49932a72e4a2d4956f2e41b7",
+      "size": 6421
+    },
+    {
+      "path": "reprocert-run-s4km008u/observations.json",
+      "sha256": "58fdfaaa1aa7f373fb91db945c5ee96bfcfadfea6de7c53113ceb6889ef74e83",
+      "size": 85
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "JSON_SORTED_KEYS_UTF8_V1",
+    "certificate_sha256": "80e7269da5e0689289a7efc003470c5c627c2af09e446b5b0dbc0f63470e217e"
+  },
+  "kind": "ReproCertCertificate",
+  "metadata": {
+    "claim_id": "observer-job-evidence-replay",
+    "generated_at": "2026-12-30T07:17:12.233496+00:00",
+    "title": "The supplied ExecSurface CI extract records seven successful anonymous-open integration checks",
+    "tool": "aetherx-reprocert",
+    "tool_version": "1.0.0"
+  },
+  "run": {
+    "accepted_exit_codes": [
+      0
+    ],
+    "command": [
+      "python",
+      "check.py"
+    ],
+    "duration_ms": 82.818,
+    "ended_at": "2026-12-30T07:17:12.233496+00:00",
+    "execution_error": null,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output_directory": "reprocert-run-s4km008u",
+    "started_at": "2026-12-30T07:17:12.150656+00:00",
+    "stderr_excerpt": "",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_excerpt": "",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "timeout_seconds": 300,
+    "working_directory": "."
+  },
+  "verdict": "FAIL"
+}

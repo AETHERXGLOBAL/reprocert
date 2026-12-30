@@ -1,0 +1,12 @@
+ReproCert verdict: PASS
+Certificate: certificate.json
+Digest: 7400158365f5d66dc28fb8e88e5657590febb8eebd243ad4917b73c5e2f083a5
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:check.py
+- PASS: evidence:job.json
+- PASS: evidence:reprocert-run-xg4gshsq/observations.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
