@@ -19,7 +19,19 @@ permissions:
 
 jobs:
   public-evaluator-path:
-    name: Public PyPI evaluator round-trip
+    name: Public PyPI ${{ matrix.version }} evaluator round-trip
+    strategy:
+      fail-fast: false
+      matrix:
+        # Use only the matching release's own tests for each installed package.
+        include:
+          - version: '1.0.0'
+            source: 1b471deafc747909fb419a05048546bc74bd4c29
+          - version: '1.1.0'
+            source: e308e98bd07e577870f78ee968205047ad256516
+    env:
+      RELEASE_VERSION: ${{ matrix.version }}
+      RELEASE_SOURCE: ${{ matrix.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -27,8 +39,7 @@ jobs:
       - name: Checkout evaluation target
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Pair the PyPI 1.0.0 installation with the tests shipped at that revision.
-          ref: 1b471deafc747909fb419a05048546bc74bd4c29
+          ref: ${{ matrix.source }}
           persist-credentials: false
 
       - name: Set up Python
@@ -39,8 +50,9 @@ jobs:
       - name: Install public distribution and evaluator dependency
         run: |
           set -euo pipefail
-          python -m pip install --no-cache-dir "aetherx-reprocert==1.0.0" pytest
-          reprocert --version
+          test "$(git rev-parse HEAD)" = "$RELEASE_SOURCE"
+          python -m pip install --no-cache-dir "aetherx-reprocert==$RELEASE_VERSION" "pytest>=8.3,<10"
+          test "$(reprocert --version)" = "reprocert $RELEASE_VERSION"
           python -m pip show aetherx-reprocert
 
       - name: Execute documented pytest-native evaluation
@@ -51,8 +63,30 @@ jobs:
             --output technical-evaluation-certificate.json \
             -- -q
           test -f .reprocert-pytest-claim.json
-          test -f .reprocert-pytest-junit.xml
           test -f technical-evaluation-certificate.json
+
+      - name: Locate this invocation's evidence using the released adapter contract
+        id: report
+        if: always() && hashFiles('technical-evaluation-certificate.json') != ''
+        shell: python
+        run: |
+          import json
+          import os
+          from pathlib import Path
+          import re
+
+          cert = json.loads(Path("technical-evaluation-certificate.json").read_bytes())
+          version = os.environ["RELEASE_VERSION"]
+          assert cert["metadata"]["tool_version"] == version
+          expected = ".reprocert-pytest-junit.xml"
+          if version == "1.1.0":
+              directory = cert["run"]["output_directory"]
+              assert re.fullmatch(r"reprocert-run-[a-z0-9_]+", directory)
+              expected = f"{directory}/{expected}"
+          assert [item["path"] for item in cert["evidence"]] == [expected]
+          assert Path(expected).is_file()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"path={expected}", file=output)
 
       - name: Independently verify emitted certificate
         run: |
@@ -73,10 +107,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: reprocert-technical-evaluation-${{ github.run_id }}-${{ github.run_attempt }}
+          name: reprocert-technical-evaluation-${{ matrix.version }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             technical-evaluation-certificate.json
             .reprocert-pytest-claim.json
-            .reprocert-pytest-junit.xml
+            ${{ steps.report.outputs.path }}
             technical-evaluation-environment.txt
+          include-hidden-files: true
           if-no-files-found: warn
