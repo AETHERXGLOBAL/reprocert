@@ -1,0 +1,852 @@
+{
+  "description": "PR 48 protected channel after promotion",
+  "event": "pull_request",
+  "sha": "381562834e4f6e9bb896a4ad5ab920fae9b73e7b",
+  "commit": "https://github.com/AETHERXGLOBAL/reprocert/commit/381562834e4f6e9bb896a4ad5ab920fae9b73e7b",
+  "workflow_count": 8,
+  "job_count": 76,
+  "reported_checks": 79,
+  "runs": [
+    {
+      "id": 52706774922,
+      "name": "ReproCert v1 RC Qualification",
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706774922",
+      "result": "success",
+      "jobs": [
+        [
+          163118991046,
+          "Build exact RC distributions",
+          "success"
+        ],
+        [
+          163118991345,
+          "Local Action consumer / no public v1",
+          "success"
+        ],
+        [
+          163118991413,
+          "Published v1 identity and channel remain unchanged",
+          "success"
+        ],
+        [
+          163119111274,
+          "Built RC repeated-run stability",
+          "success"
+        ],
+        [
+          163119111328,
+          "Published Alpha -> built RC compatibility",
+          "success"
+        ],
+        [
+          163119111363,
+          "Wheel consumer / macos-latest / Python 3.14",
+          "success"
+        ],
+        [
+          163119111390,
+          "Wheel consumer / macos-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163119111402,
+          "Wheel consumer / ubuntu-24.04 / Python 3.14",
+          "success"
+        ],
+        [
+          163119111403,
+          "Wheel consumer / ubuntu-24.04 / Python 3.11",
+          "success"
+        ],
+        [
+          163119111468,
+          "Wheel consumer / windows-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163119111544,
+          "Wheel consumer / windows-latest / Python 3.14",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52706775040,
+      "name": "CI",
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706775040",
+      "result": "success",
+      "jobs": [
+        [
+          163118991972,
+          "Build package",
+          "success"
+        ],
+        [
+          163118992391,
+          "Hardened container profile / Ubuntu",
+          "success"
+        ],
+        [
+          163118992398,
+          "ubuntu-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163118992478,
+          "ubuntu-latest / Python 3.13",
+          "success"
+        ],
+        [
+          163118992485,
+          "windows-latest / Python 3.14",
+          "success"
+        ],
+        [
+          163118992550,
+          "macos-latest / Python 3.14",
+          "success"
+        ],
+        [
+          163118992576,
+          "macos-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163118992608,
+          "ubuntu-latest / Python 3.14",
+          "success"
+        ],
+        [
+          163118992609,
+          "macos-latest / Python 3.13",
+          "success"
+        ],
+        [
+          163118992611,
+          "windows-latest / Python 3.13",
+          "success"
+        ],
+        [
+          163118992627,
+          "windows-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163118992675,
+          "Reusable Action smoke test",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52706774890,
+      "name": "Technical Evaluation Pack",
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706774890",
+      "result": "success",
+      "jobs": [
+        [
+          163118990988,
+          "Public PyPI 1.0.0 evaluator round-trip",
+          "success"
+        ],
+        [
+          163118991384,
+          "Public PyPI 1.1.0 evaluator round-trip",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52706775070,
+      "name": "ReproCert v1 Release Readiness",
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706775070",
+      "result": "success",
+      "jobs": [
+        [
+          163118992325,
+          "Stable release control plane",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52706774909,
+      "name": "ReproCert v1 Destruction B",
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706774909",
+      "result": "success",
+      "jobs": [
+        [
+          163118990976,
+          "Cross-version semantic destruction",
+          "success"
+        ],
+        [
+          163118991283,
+          "Published Alpha cannot imply stable-v1 reader support",
+          "success"
+        ],
+        [
+          163118991347,
+          "Live release/channel/governance destruction",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52706774915,
+      "name": "ReproCert v1 Stable Qualification",
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706774915",
+      "result": "success",
+      "jobs": [
+        [
+          163118991317,
+          "Build v1 release-candidate distributions",
+          "success"
+        ],
+        [
+          163118991589,
+          "Published Alpha -> v1 reader compatibility",
+          "success"
+        ],
+        [
+          163118991662,
+          "Stable v1 self-service contract",
+          "success"
+        ],
+        [
+          163118991697,
+          "Source / ubuntu-24.04 / Python 3.13",
+          "success"
+        ],
+        [
+          163118991700,
+          "Source / macos-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163118991701,
+          "Source / windows-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163118991730,
+          "Source / ubuntu-24.04 / Python 3.12",
+          "success"
+        ],
+        [
+          163118991801,
+          "Source / macos-latest / Python 3.12",
+          "success"
+        ],
+        [
+          163118991923,
+          "Source / macos-latest / Python 3.13",
+          "success"
+        ],
+        [
+          163118991931,
+          "Source / ubuntu-24.04 / Python 3.11",
+          "success"
+        ],
+        [
+          163118991948,
+          "Source / windows-latest / Python 3.13",
+          "success"
+        ],
+        [
+          163118991989,
+          "Source / windows-latest / Python 3.12",
+          "success"
+        ],
+        [
+          163118992021,
+          "Source / windows-latest / Python 3.14",
+          "success"
+        ],
+        [
+          163118992032,
+          "Source / ubuntu-24.04 / Python 3.14",
+          "success"
+        ],
+        [
+          163118992067,
+          "Source / macos-latest / Python 3.14",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52706775038,
+      "name": "ReproCert v1 Public Consumer Qualification",
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706775038",
+      "result": "success",
+      "jobs": [
+        [
+          163119415748,
+          "Public PyPI 1.1.0 bdist_wheel / ubuntu-24.04 / Python 3.11",
+          "success"
+        ],
+        [
+          163119415946,
+          "Public PyPI 1.1.0 bdist_wheel / ubuntu-24.04 / Python 3.13",
+          "success"
+        ],
+        [
+          163119416610,
+          "Public GitHub Action @v1 consumer",
+          "success"
+        ],
+        [
+          163119416712,
+          "Public PyPI 1.1.0 bdist_wheel / windows-latest / Python 3.12",
+          "success"
+        ],
+        [
+          163119416906,
+          "Public PyPI 1.1.0 bdist_wheel / macos-latest / Python 3.13",
+          "success"
+        ],
+        [
+          163119417029,
+          "Public PyPI 1.1.0 sdist / ubuntu-24.04 / Python 3.13",
+          "success"
+        ],
+        [
+          163119417130,
+          "Public PyPI 1.0.0 bdist_wheel / ubuntu-24.04 / Python 3.13",
+          "success"
+        ],
+        [
+          163119417314,
+          "Public PyPI 1.1.0 bdist_wheel / macos-latest / Python 3.12",
+          "success"
+        ],
+        [
+          163119417428,
+          "Public PyPI 1.1.0 bdist_wheel / windows-latest / Python 3.14",
+          "success"
+        ],
+        [
+          163119417881,
+          "Public PyPI 1.1.0 bdist_wheel / macos-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163119417904,
+          "Public PyPI 1.1.0 bdist_wheel / macos-latest / Python 3.14",
+          "success"
+        ],
+        [
+          163119455900,
+          "Published GitHub and PyPI releases and approved v1 source",
+          "success"
+        ],
+        [
+          163119468441,
+          "Public PyPI 1.1.0 bdist_wheel / windows-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163119473934,
+          "Public PyPI 1.1.0 bdist_wheel / windows-latest / Python 3.13",
+          "success"
+        ],
+        [
+          163119477491,
+          "Public GitHub Action at the immutable 1.1.0 source",
+          "success"
+        ],
+        [
+          163119482189,
+          "Public PyPI 1.1.0 bdist_wheel / ubuntu-24.04 / Python 3.12",
+          "success"
+        ],
+        [
+          163119490014,
+          "Public PyPI 1.1.0 bdist_wheel / ubuntu-24.04 / Python 3.14",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52706775049,
+      "name": "ReproCert v1 Final Source Gate",
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706775049",
+      "result": "success",
+      "jobs": [
+        [
+          163118992515,
+          "Contract and destruction replay",
+          "success"
+        ],
+        [
+          163118992820,
+          "Published Alpha -> final v1 source",
+          "success"
+        ],
+        [
+          163118992843,
+          "Final source / windows-latest / Python 3.12",
+          "success"
+        ],
+        [
+          163118992850,
+          "Final wheel/sdist consumer",
+          "success"
+        ],
+        [
+          163118992856,
+          "Final source / macos-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163118992938,
+          "Final source / macos-latest / Python 3.13",
+          "success"
+        ],
+        [
+          163118992943,
+          "Final source / windows-latest / Python 3.14",
+          "success"
+        ],
+        [
+          163118992986,
+          "Final source / windows-latest / Python 3.13",
+          "success"
+        ],
+        [
+          163118992993,
+          "Final source / ubuntu-24.04 / Python 3.12",
+          "success"
+        ],
+        [
+          163118993004,
+          "Final source / macos-latest / Python 3.12",
+          "success"
+        ],
+        [
+          163118993049,
+          "Final source / windows-latest / Python 3.11",
+          "success"
+        ],
+        [
+          163118993063,
+          "Final source / ubuntu-24.04 / Python 3.13",
+          "success"
+        ],
+        [
+          163118993077,
+          "Final source / ubuntu-24.04 / Python 3.11",
+          "success"
+        ],
+        [
+          163118993090,
+          "Final source / macos-latest / Python 3.14",
+          "success"
+        ],
+        [
+          163118993096,
+          "Final source / ubuntu-24.04 / Python 3.14",
+          "success"
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    [
+      163119490014,
+      "Public PyPI 1.1.0 bdist_wheel / ubuntu-24.04 / Python 3.14",
+      "success"
+    ],
+    [
+      163119482189,
+      "Public PyPI 1.1.0 bdist_wheel / ubuntu-24.04 / Python 3.12",
+      "success"
+    ],
+    [
+      163119477491,
+      "Public GitHub Action at the immutable 1.1.0 source",
+      "success"
+    ],
+    [
+      163119473934,
+      "Public PyPI 1.1.0 bdist_wheel / windows-latest / Python 3.13",
+      "success"
+    ],
+    [
+      163119468441,
+      "Public PyPI 1.1.0 bdist_wheel / windows-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163119455900,
+      "Published GitHub and PyPI releases and approved v1 source",
+      "success"
+    ],
+    [
+      163119417904,
+      "Public PyPI 1.1.0 bdist_wheel / macos-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163119417881,
+      "Public PyPI 1.1.0 bdist_wheel / macos-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163119417428,
+      "Public PyPI 1.1.0 bdist_wheel / windows-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163119417314,
+      "Public PyPI 1.1.0 bdist_wheel / macos-latest / Python 3.12",
+      "success"
+    ],
+    [
+      163119417130,
+      "Public PyPI 1.0.0 bdist_wheel / ubuntu-24.04 / Python 3.13",
+      "success"
+    ],
+    [
+      163119417029,
+      "Public PyPI 1.1.0 sdist / ubuntu-24.04 / Python 3.13",
+      "success"
+    ],
+    [
+      163119416906,
+      "Public PyPI 1.1.0 bdist_wheel / macos-latest / Python 3.13",
+      "success"
+    ],
+    [
+      163119416712,
+      "Public PyPI 1.1.0 bdist_wheel / windows-latest / Python 3.12",
+      "success"
+    ],
+    [
+      163119416610,
+      "Public GitHub Action @v1 consumer",
+      "success"
+    ],
+    [
+      163119415946,
+      "Public PyPI 1.1.0 bdist_wheel / ubuntu-24.04 / Python 3.13",
+      "success"
+    ],
+    [
+      163119415748,
+      "Public PyPI 1.1.0 bdist_wheel / ubuntu-24.04 / Python 3.11",
+      "success"
+    ],
+    [
+      163119212928,
+      "CodeQL",
+      "success"
+    ],
+    [
+      163119111544,
+      "Wheel consumer / windows-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163119111468,
+      "Wheel consumer / windows-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163119111403,
+      "Wheel consumer / ubuntu-24.04 / Python 3.11",
+      "success"
+    ],
+    [
+      163119111402,
+      "Wheel consumer / ubuntu-24.04 / Python 3.14",
+      "success"
+    ],
+    [
+      163119111390,
+      "Wheel consumer / macos-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163119111363,
+      "Wheel consumer / macos-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163119111328,
+      "Published Alpha -> built RC compatibility",
+      "success"
+    ],
+    [
+      163119111274,
+      "Built RC repeated-run stability",
+      "success"
+    ],
+    [
+      163118993096,
+      "Final source / ubuntu-24.04 / Python 3.14",
+      "success"
+    ],
+    [
+      163118993090,
+      "Final source / macos-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163118993077,
+      "Final source / ubuntu-24.04 / Python 3.11",
+      "success"
+    ],
+    [
+      163118993063,
+      "Final source / ubuntu-24.04 / Python 3.13",
+      "success"
+    ],
+    [
+      163118993049,
+      "Final source / windows-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163118993004,
+      "Final source / macos-latest / Python 3.12",
+      "success"
+    ],
+    [
+      163118992993,
+      "Final source / ubuntu-24.04 / Python 3.12",
+      "success"
+    ],
+    [
+      163118992986,
+      "Final source / windows-latest / Python 3.13",
+      "success"
+    ],
+    [
+      163118992943,
+      "Final source / windows-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163118992938,
+      "Final source / macos-latest / Python 3.13",
+      "success"
+    ],
+    [
+      163118992856,
+      "Final source / macos-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163118992850,
+      "Final wheel/sdist consumer",
+      "success"
+    ],
+    [
+      163118992843,
+      "Final source / windows-latest / Python 3.12",
+      "success"
+    ],
+    [
+      163118992820,
+      "Published Alpha -> final v1 source",
+      "success"
+    ],
+    [
+      163118992675,
+      "Reusable Action smoke test",
+      "success"
+    ],
+    [
+      163118992627,
+      "windows-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163118992611,
+      "windows-latest / Python 3.13",
+      "success"
+    ],
+    [
+      163118992609,
+      "macos-latest / Python 3.13",
+      "success"
+    ],
+    [
+      163118992608,
+      "ubuntu-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163118992576,
+      "macos-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163118992550,
+      "macos-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163118992515,
+      "Contract and destruction replay",
+      "success"
+    ],
+    [
+      163118992485,
+      "windows-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163118992478,
+      "ubuntu-latest / Python 3.13",
+      "success"
+    ],
+    [
+      163118992398,
+      "ubuntu-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163118992391,
+      "Hardened container profile / Ubuntu",
+      "success"
+    ],
+    [
+      163118992325,
+      "Stable release control plane",
+      "success"
+    ],
+    [
+      163118992067,
+      "Source / macos-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163118992032,
+      "Source / ubuntu-24.04 / Python 3.14",
+      "success"
+    ],
+    [
+      163118992021,
+      "Source / windows-latest / Python 3.14",
+      "success"
+    ],
+    [
+      163118991989,
+      "Source / windows-latest / Python 3.12",
+      "success"
+    ],
+    [
+      163118991972,
+      "Build package",
+      "success"
+    ],
+    [
+      163118991948,
+      "Source / windows-latest / Python 3.13",
+      "success"
+    ],
+    [
+      163118991931,
+      "Source / ubuntu-24.04 / Python 3.11",
+      "success"
+    ],
+    [
+      163118991923,
+      "Source / macos-latest / Python 3.13",
+      "success"
+    ],
+    [
+      163118991801,
+      "Source / macos-latest / Python 3.12",
+      "success"
+    ],
+    [
+      163118991730,
+      "Source / ubuntu-24.04 / Python 3.12",
+      "success"
+    ],
+    [
+      163118991701,
+      "Source / windows-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163118991700,
+      "Source / macos-latest / Python 3.11",
+      "success"
+    ],
+    [
+      163118991697,
+      "Source / ubuntu-24.04 / Python 3.13",
+      "success"
+    ],
+    [
+      163118991662,
+      "Stable v1 self-service contract",
+      "success"
+    ],
+    [
+      163118991589,
+      "Published Alpha -> v1 reader compatibility",
+      "success"
+    ],
+    [
+      163118991413,
+      "Published v1 identity and channel remain unchanged",
+      "success"
+    ],
+    [
+      163118991384,
+      "Public PyPI 1.1.0 evaluator round-trip",
+      "success"
+    ],
+    [
+      163118991347,
+      "Live release/channel/governance destruction",
+      "success"
+    ],
+    [
+      163118991345,
+      "Local Action consumer / no public v1",
+      "success"
+    ],
+    [
+      163118991317,
+      "Build v1 release-candidate distributions",
+      "success"
+    ],
+    [
+      163118991283,
+      "Published Alpha cannot imply stable-v1 reader support",
+      "success"
+    ],
+    [
+      163118991046,
+      "Build exact RC distributions",
+      "success"
+    ],
+    [
+      163118990988,
+      "Public PyPI 1.0.0 evaluator round-trip",
+      "success"
+    ],
+    [
+      163118990976,
+      "Cross-version semantic destruction",
+      "success"
+    ],
+    [
+      163118967976,
+      "Analyze (actions)",
+      "success"
+    ],
+    [
+      163118967575,
+      "Analyze (python)",
+      "success"
+    ]
+  ]
+}

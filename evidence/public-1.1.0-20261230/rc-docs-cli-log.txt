@@ -1,0 +1,201 @@
+Valid local Markdown destinations 79
+All fenced YAML parses
+command mkdir reprocert-demo
+cd reprocert-demo
+reprocert init command
+reprocert doctor --strict-outputs
+reprocert run reprocert.yml --strict-outputs -o certificate.json
+reprocert verify certificate.json --claim reprocert.yml --evidence-root .
+ expected 0 actual 0
+ReproCert initialized: command
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert doctor: PASS
+- PASS: python — 3.12.16 (requires >=3.11)
+- PASS: reprocert — aetherx-reprocert 1.1.0
+- PASS: project_directory — /tmp/tmpxa6em3ao/tmpcafyv3p2/reprocert-demo
+- WARN: git — git installed; target is not a git work tree
+- PASS: claim — command-evidence (/tmp/tmpxa6em3ao/tmpcafyv3p2/reprocert-demo/reprocert.yml)
+- PASS: evidence_freshness — Declared run outputs = 0, allowed static inputs = 0
+- INFO: docker — not installed; only required for container-profile claims
+- INFO: github_actions — not configured; run 'reprocert init <profile> --github-actions'
+ReproCert verdict: PASS
+Certificate: certificate.json
+Digest: 6e132841e7d193d88c5f24f29741a546b854cab3f10c9ed1504991f170a51ef2
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ 
+command reprocert init command --github-actions
+reprocert doctor --strict-outputs
+reprocert run reprocert.yml --strict-outputs -o certificate.json
+reprocert verify certificate.json --claim reprocert.yml --evidence-root .
+reprocert inspect certificate.json --json
+ expected 0 actual 0
+ReproCert initialized: command
+- created: reprocert.yml
+- created: .reprocert/README.md
+- created: .github/workflows/reprocert.yml
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert doctor: PASS
+- PASS: python — 3.12.16 (requires >=3.11)
+- PASS: reprocert — aetherx-reprocert 1.1.0
+- PASS: project_directory — /tmp/tmpxa6em3ao/tmpk_pzqz7k
+- WARN: git — git installed; target is not a git work tree
+- PASS: claim — command-evidence (/tmp/tmpxa6em3ao/tmpk_pzqz7k/reprocert.yml)
+- PASS: evidence_freshness — Declared run outputs = 0, allowed static inputs = 0
+- INFO: docker — not installed; only required for container-profile claims
+- PASS: github_actions — /tmp/tmpxa6em3ao/tmpk_pzqz7k/.github/workflows/reprocert.yml
+ReproCert verdict: PASS
+Certificate: certificate.json
+Digest: 7107daba10ef49d1946d1aaf6a03bc40dcc6db42e3d7e08ebee18bcf4ed4e1ee
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+{"adapter": null, "certificate_sha256": "7107daba10ef49d1946d1aaf6a03bc40dcc6db42e3d7e08ebee18bcf4ed4e1ee", "checks": [{"id": "success-marker", "observed": "REPROCERT_OK\n", "status": "PASS"}], "claim_id": "command-evidence", "commit": null, "container": null, "duration_ms": 32.372, "evidence_files": 0, "title": "Command emits the declared success marker", "verdict": "PASS"}
+ 
+command reprocert --version
+ expected 0 actual 0
+reprocert 1.1.0
+ 
+command mkdir reprocert-demo
+cd reprocert-demo
+reprocert init command
+reprocert doctor --strict-outputs
+ expected 0 actual 0
+ReproCert initialized: command
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert doctor: PASS
+- PASS: python — 3.12.16 (requires >=3.11)
+- PASS: reprocert — aetherx-reprocert 1.1.0
+- PASS: project_directory — /tmp/tmpxa6em3ao/tmpye1839z9/reprocert-demo
+- WARN: git — git installed; target is not a git work tree
+- PASS: claim — command-evidence (/tmp/tmpxa6em3ao/tmpye1839z9/reprocert-demo/reprocert.yml)
+- PASS: evidence_freshness — Declared run outputs = 0, allowed static inputs = 0
+- INFO: docker — not installed; only required for container-profile claims
+- INFO: github_actions — not configured; run 'reprocert init <profile> --github-actions'
+ 
+command reprocert run reprocert.yml --strict-outputs -o certificate.json
+reprocert verify certificate.json --claim reprocert.yml --evidence-root .
+reprocert inspect certificate.json --json
+ expected 0 actual 0
+ReproCert verdict: PASS
+Certificate: certificate.json
+Digest: 3e372bedad24da7033c4a325127d5f84d6341a1f94049540534d0dd0cbc1eb16
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+{"adapter": null, "certificate_sha256": "3e372bedad24da7033c4a325127d5f84d6341a1f94049540534d0dd0cbc1eb16", "checks": [{"id": "success-marker", "observed": "REPROCERT_OK\n", "status": "PASS"}], "claim_id": "command-evidence", "commit": null, "container": null, "duration_ms": 58.299, "evidence_files": 0, "title": "Command emits the declared success marker", "verdict": "PASS"}
+ 
+command reprocert run reprocert.yml --strict-outputs -o failed.json expected 1 actual 1
+ReproCert verdict: FAIL
+Certificate: failed.json
+Digest: f8a021feac9078dcad5825398f18131433e7695eef5c9b967d6336bfecfa6add
+ 
+command reprocert verify failed.json --claim reprocert.yml --evidence-root . expected 0 actual 0
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ 
+command reprocert verify certificate.json --claim reprocert.yml --evidence-root . expected 1 actual 1
+Certificate verification: FAIL
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- FAIL: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ 
+command reprocert init pytest --github-actions
+reprocert doctor --strict-outputs
+reprocert run reprocert.yml --strict-outputs -o reprocert-certificate.json
+reprocert verify reprocert-certificate.json --claim reprocert.yml --evidence-root .
+ expected 0 actual 0
+ReproCert initialized: pytest
+- created: reprocert.yml
+- created: .reprocert/README.md
+- created: .github/workflows/reprocert.yml
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert doctor: PASS
+- PASS: python — 3.12.16 (requires >=3.11)
+- PASS: reprocert — aetherx-reprocert 1.1.0
+- PASS: project_directory — /tmp/tmpxa6em3ao/tmp71x7qjk7
+- WARN: git — git installed; target is not a git work tree
+- PASS: claim — pytest-quality-gate (/tmp/tmpxa6em3ao/tmp71x7qjk7/reprocert.yml)
+- PASS: evidence_freshness — Declared run outputs = 1, allowed static inputs = 0
+- INFO: docker — not installed; only required for container-profile claims
+- PASS: github_actions — /tmp/tmpxa6em3ao/tmp71x7qjk7/.github/workflows/reprocert.yml
+ReproCert verdict: PASS
+Certificate: reprocert-certificate.json
+Digest: f6b17cd57aaa313be78f33a29595b91d3bb7eb20e76fdc2c3592a931dd1f1713
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-e4te_nid/reprocert-junit.xml
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ 
+command python examples/try_reprocert.py expected 0 actual 0
+reprocert 1.1.0
+Expected 3 rows | observed 3 | verdict PASS | certificate verified
+Edited report | verification rejected
+Expected 4 rows | observed 3 | verdict FAIL | certificate verified
+ 
+command reprocert doctor --strict-outputs --allow-static-input input.json
+reprocert run reprocert.yml --strict-outputs --allow-static-input input.json -o cert.json
+reprocert verify cert.json --claim reprocert.yml --evidence-root .
+ expected 0 actual 0
+ReproCert doctor: PASS
+- PASS: python — 3.12.16 (requires >=3.11)
+- PASS: reprocert — aetherx-reprocert 1.1.0
+- PASS: project_directory — /tmp/tmpxa6em3ao/tmp2cr5r2ku
+- WARN: git — git installed; target is not a git work tree
+- PASS: claim — sort-latency (/tmp/tmpxa6em3ao/tmp2cr5r2ku/reprocert.yml)
+- PASS: evidence_freshness — Declared run outputs = 1, allowed static inputs = 1
+- INFO: docker — not installed; only required for container-profile claims
+- INFO: github_actions — not configured; run 'reprocert init <profile> --github-actions'
+ReproCert verdict: PASS
+Certificate: cert.json
+Digest: 01ea69ecc0e71ce0fc3397e76959e44089041d2968edbcfe25b44feffc6674a8
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:input.json
+- PASS: evidence:reprocert-run-heay2f2_/benchmark.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ 
+command reprocert run reprocert.yml --strict-outputs --allow-static-input input.json -o cert.json expected 3 actual 3
+ReproCert verdict: INCONCLUSIVE
+Certificate: cert.json
+Digest: 3bf67ca55a87f3c1da3f97adec292843ae6851b7a8f522c3fba8d11603c44cbd
+Check the certificate diagnostics. Write declared outputs under REPROCERT_OUTPUT_DIR (reprocert-run-php81uy_).
+ 
+command reprocert verify cert.json --claim reprocert.yml --evidence-root . expected 0 actual 0
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:input.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ 
+command reprocert run reprocert.yml --strict-outputs -o refused.json expected 2 actual 2
+ reprocert: Files ['input.json'] could predate the run. Declare each generated file as {output: PATH} in v1 spec.evidence and write it under REPROCERT_OUTPUT_DIR. For an intentional input, list it as a string and use --allow-static-input PATH.
+
+ALL LOCAL DOCUMENTATION EXAMPLES PASSED

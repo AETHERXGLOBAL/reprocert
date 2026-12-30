@@ -1,0 +1,165 @@
+.............                                                            [100%]
+13 passed in 0.23s
+Local fixture Zero-contact public-package consumer and tamper rejection
+ReproCert initialized: command
+- created: reprocert.yml
+- created: .reprocert/README.md
+- created: .github/workflows/reprocert.yml
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert doctor: PASS
+- PASS: python — 3.12.16 (requires >=3.11)
+- PASS: reprocert — aetherx-reprocert 1.1.0
+- PASS: project_directory — /tmp/tmpsqdkjhy3/public-consumer
+- WARN: git — git installed; target is not a git work tree
+- PASS: claim — command-evidence (/tmp/tmpsqdkjhy3/public-consumer/reprocert.yml)
+- INFO: docker — not installed; only required for container-profile claims
+- PASS: github_actions — /tmp/tmpsqdkjhy3/public-consumer/.github/workflows/reprocert.yml
+ReproCert verdict: PASS
+Certificate: certificate.json
+Digest: 5123d42b7be12254cb4250675111c7f1e369f4cf1bf913b7d54161741f64a931
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- FAIL: certificate_digest
+- FAIL: verdict_consistency
+- PASS: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS
+Local fixture Verify fresh and missing benchmark outputs despite a stale passing report
+ReproCert initialized: benchmark
+- created: reprocert.yml
+- created: .reprocert/README.md
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert doctor: PASS
+- PASS: python — 3.12.16 (requires >=3.11)
+- PASS: reprocert — aetherx-reprocert 1.1.0
+- PASS: project_directory — /tmp/tmpsqdkjhy3/benchmark-consumer
+- WARN: git — git installed; target is not a git work tree
+- PASS: claim — benchmark-threshold (/tmp/tmpsqdkjhy3/benchmark-consumer/reprocert.yml)
+- PASS: evidence_freshness — Declared run outputs = 1, allowed static inputs = 0
+- INFO: docker — not installed; only required for container-profile claims
+- INFO: github_actions — not configured; run 'reprocert init <profile> --github-actions'
+ReproCert verdict: PASS
+Certificate: PASS.json
+Digest: fea02456ccf4a9bc42dda8199f28a0e2542def6761884a771e68b81ed469f2aa
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-wcah32th/benchmark.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+ReproCert verdict: INCONCLUSIVE
+Certificate: INCONCLUSIVE.json
+Digest: eff30980a7bb5b8628673f78cf936cd92abc00830e7f3bfec832fef89a2ae749
+Check the certificate diagnostics. Write declared outputs under REPROCERT_OUTPUT_DIR (reprocert-run-503q_2_x).
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Local fixture Prepare a standalone output claim with a stale file
+Local fixture Execute claim and export this invocation's result
+ReproCert verdict: PASS
+Certificate: /tmp/tmpsqdkjhy3/tmp1p08fp92/result.json
+Digest: 16ff5f41bf7b28d4f5d32708d80b582be27370c1c1893e48327b886665a3ca4c
+Local fixture Enforce claim verdict
+Local fixture Verify exported values and run-scoped evidence
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-lsztb2ck/report.txt
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Local fixture Execute claim and export this invocation's result
+ReproCert verdict: PASS
+Certificate: /tmp/tmpsqdkjhy3/tmp5iu7t2aq/result.json
+Digest: 96194a28b21a8d6b6f2868149516ea186362b2a15920b1c42f021fd121f66f43
+Local fixture Enforce claim verdict
+Local fixture Assert public Action outputs and certificate semantics
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: evidence:result.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+PUBLIC_GITHUB_ACTION_V1_PASS 1.1.0
+Local fixture Execute documented pytest-native evaluation
+ReproCert verdict: PASS
+Certificate: technical-evaluation-certificate.json
+Digest: e83e50ea63ea0dea0b092d838e458df14dd1cef8682b0c745b2d1a4d2b81d384
+Local fixture Locate this invocation's evidence using the released adapter contract
+Local fixture Independently verify emitted certificate
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-86v1bzsm/.reprocert-pytest-junit.xml
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+LOCAL PYTHON 3.12 SOURCE SIMULATION COMPLETE
+Local fixture Zero-contact public-package consumer and tamper rejection
+ReproCert initialized: command
+- created: reprocert.yml
+- created: .reprocert/README.md
+- created: .github/workflows/reprocert.yml
+Next: reprocert doctor
+Then: reprocert run reprocert.yml -o reprocert-certificate.json
+ReproCert doctor: PASS
+- PASS: python — 3.12.16 (requires >=3.11)
+- PASS: reprocert — aetherx-reprocert 1.0.0
+- PASS: project_directory — /tmp/tmpfhwwah1f/public-consumer
+- WARN: git — git installed; target is not a git work tree
+- PASS: claim — command-evidence (/tmp/tmpfhwwah1f/public-consumer/reprocert.yml)
+- INFO: docker — not installed; only required for container-profile claims
+- PASS: github_actions — /tmp/tmpfhwwah1f/public-consumer/.github/workflows/reprocert.yml
+ReproCert verdict: PASS
+Certificate: certificate.json
+Digest: 0c83e05fc7011165f7409a54b509879f82bb919b8e27520b68ce8ad9617080a8
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+Certificate verification: FAIL
+- FAIL: certificate_digest
+- FAIL: verdict_consistency
+- PASS: claim_digest
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS
+Local fixture Execute claim
+ReproCert verdict: PASS
+Certificate: v1-public-action-certificate.json
+Digest: a21db90f8987ae3da2315b3e4292d25399f90e7da24bf1e269db3ea3699372be
+Local fixture Export result
+ReproCert verdict: PASS
+ReproCert certificate digest: a21db90f8987ae3da2315b3e4292d25399f90e7da24bf1e269db3ea3699372be
+Local fixture Enforce claim verdict
+Local fixture Assert public Action outputs and certificate semantics
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: evidence:result.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+PUBLIC_GITHUB_ACTION_V1_PASS 1.0.0
+Local fixture Execute documented pytest-native evaluation
+ReproCert verdict: PASS
+Certificate: technical-evaluation-certificate.json
+Digest: c3ac27e555a2cc88348d7337aa07922519a368597b7d93fb88bc65236b7a8630
+Local fixture Locate this invocation's evidence using the released adapter contract
+Local fixture Independently verify emitted certificate
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: evidence:.reprocert-pytest-junit.xml
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+LOCAL PYTHON 3.12 LEGACY SOURCE SIMULATION COMPLETE

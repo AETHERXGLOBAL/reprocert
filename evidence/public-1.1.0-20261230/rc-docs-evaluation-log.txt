@@ -1,0 +1,10 @@
+ReproCert verdict: PASS
+Certificate: technical-evaluation-certificate.json
+Digest: c1e8beadeba20d3561848761132616d3e15b0af670d6d89892bf594d7bdc0375
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:reprocert-run-f7emcfds/.reprocert-pytest-junit.xml
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.

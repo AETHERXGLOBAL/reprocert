@@ -1,0 +1,47 @@
+{
+  "repository": "AETHERXGLOBAL/reprocert",
+  "tag": {
+    "object": {
+      "sha": "e308e98bd07e577870f78ee968205047ad256516",
+      "type": "commit"
+    },
+    "ref": "refs/tags/v1.1.0"
+  },
+  "github_release": {
+    "draft": false,
+    "html_url": "https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0",
+    "id": 503592599,
+    "name": "ReproCert v1.1.0 — Run-scoped evidence",
+    "prerelease": false,
+    "published_at": "2026-12-30T07:48:15Z",
+    "tag_name": "v1.1.0"
+  },
+  "publisher": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706034407",
+  "publisher_jobs": [
+    [
+      163116581654,
+      "Build release distributions",
+      "success"
+    ],
+    [
+      163116696967,
+      "Publish to PyPI",
+      "success"
+    ]
+  ],
+  "pypi": "https://pypi.org/project/aetherx-reprocert/1.1.0/",
+  "sha256": {
+    "aetherx_reprocert-1.1.0-py3-none-any.whl": "d86c6b85129c0ee46ca1ab22f1c64ae2e3747690b01f5513302c33f73bfd8f89",
+    "aetherx_reprocert-1.1.0.tar.gz": "24ca2b3796c21589478384dec97a456ba3ef9d010d7c6d526fff36dc8b19f412"
+  },
+  "hash_source": "Publisher statements, cross-checked against public downloads and release metadata",
+  "v1": {
+    "ref": "refs/heads/v1",
+    "previous": "1b471deafc747909fb419a05048546bc74bd4c29",
+    "force": false,
+    "fast_forward": true,
+    "verified_tip": "e308e98bd07e577870f78ee968205047ad256516",
+    "action_job": 163119416610
+  },
+  "docs": "edd9f60f044abbe50bf6867091888bfd3a2d6a55"
+}

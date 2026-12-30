@@ -1,0 +1,56 @@
+[
+  {
+    "run_id": 52706775038,
+    "job_id": 163119415946,
+    "lines": [
+      "Successfully installed aetherx-reprocert-1.1.0 pyyaml-6.0.5",
+      "d86c6b85129c0ee46ca1ab22f1c64ae2e3747690b01f5513302c33f73bfd8f89  aetherx_reprocert-1.1.0-py3-none-any.whl",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "ReproCert verdict: INCONCLUSIVE",
+      "Certificate verification: PASS"
+    ]
+  },
+  {
+    "run_id": 52706775038,
+    "job_id": 163119417029,
+    "lines": [
+      "Successfully installed aetherx-reprocert-1.1.0 pyyaml-6.0.5",
+      "24ca2b3796c21589478384dec97a456ba3ef9d010d7c6d526fff36dc8b19f412  aetherx_reprocert-1.1.0.tar.gz",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "ReproCert verdict: INCONCLUSIVE",
+      "Certificate verification: PASS"
+    ]
+  },
+  {
+    "run_id": 52706775038,
+    "job_id": 163119416610,
+    "lines": [
+      "Download action repository 'AETHERXGLOBAL/reprocert@v1' (SHA:e308e98bd07e577870f78ee968205047ad256516)",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS"
+    ]
+  },
+  {
+    "run_id": 52706775038,
+    "job_id": 163119477491,
+    "lines": [
+      "Download action repository 'AETHERXGLOBAL/reprocert@e308e98bd07e577870f78ee968205047ad256516' (SHA:e308e98bd07e577870f78ee968205047ad256516)",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS"
+    ]
+  }
+]
