@@ -1,0 +1,363 @@
+[
+  {
+    "name": "Final wheel/sdist consumer",
+    "job_id": 163110299937,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110299937",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "reprocert 1.1.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "reprocert 1.1.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "d86c6b85129c0ee46ca1ab22f1c64ae2e3747690b01f5513302c33f73bfd8f89  dist/aetherx_reprocert-1.1.0-py3-none-any.whl",
+      "24ca2b3796c21589478384dec97a456ba3ef9d010d7c6d526fff36dc8b19f412  dist/aetherx_reprocert-1.1.0.tar.gz",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: PASS",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "VERIFIED 1.0.0 and 1.1.0 shared command contract"
+    ]
+  },
+  {
+    "name": "Hardened container profile / Ubuntu",
+    "job_id": 163110299494,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113520/job/163110299494",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "ReproCert verdict: PASS",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "ReproCert verdict: INCONCLUSIVE",
+      "Certificate verification: PASS"
+    ]
+  },
+  {
+    "name": "Public GitHub Action @v1 consumer",
+    "job_id": 163110299877,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110299877",
+    "lines": [
+      "Download action repository 'AETHERXGLOBAL/reprocert@v1' (SHA:1b471deafc747909fb419a05048546bc74bd4c29)",
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "ReproCert verdict: PASS",
+      "ReproCert verdict: PASS",
+      "PUBLIC_GITHUB_ACTION_V1_PASS"
+    ]
+  },
+  {
+    "name": "Public v1 channel points at exact initial stable release",
+    "job_id": 163110300253,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300253",
+    "lines": [
+      "PUBLIC_V1_INITIAL_RELEASE_SOURCE_BINDING_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / windows-latest / Python 3.13",
+    "job_id": 163110300326,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300326",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / macos-latest / Python 3.11",
+    "job_id": 163110300516,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300516",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / macos-latest / Python 3.14",
+    "job_id": 163110300551,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300551",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / macos-latest / Python 3.13",
+    "job_id": 163110300565,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300565",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / ubuntu-24.04 / Python 3.14",
+    "job_id": 163110300577,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300577",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / macos-latest / Python 3.12",
+    "job_id": 163110300613,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300613",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / windows-latest / Python 3.12",
+    "job_id": 163110300635,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300635",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / ubuntu-24.04 / Python 3.12",
+    "job_id": 163110300692,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300692",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / windows-latest / Python 3.14",
+    "job_id": 163110300698,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300698",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / windows-latest / Python 3.11",
+    "job_id": 163110300715,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300715",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / ubuntu-24.04 / Python 3.11",
+    "job_id": 163110300738,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300738",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Public PyPI / ubuntu-24.04 / Python 3.13",
+    "job_id": 163110300869,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113495/job/163110300869",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "reprocert 1.0.0",
+      "Expected 3 rows | observed 3 | verdict PASS | certificate verified",
+      "Edited report | verification rejected",
+      "Expected 4 rows | observed 3 | verdict FAIL | certificate verified",
+      "ReproCert verdict: PASS",
+      "Certificate verification: PASS",
+      "Certificate verification: FAIL",
+      "PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS"
+    ]
+  },
+  {
+    "name": "Final source / macos-latest / Python 3.13",
+    "job_id": 163110300146,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300146",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "103 passed in 6.27s"
+    ]
+  },
+  {
+    "name": "Final source / macos-latest / Python 3.12",
+    "job_id": 163110300148,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300148",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "103 passed in 7.12s"
+    ]
+  },
+  {
+    "name": "Final source / windows-latest / Python 3.12",
+    "job_id": 163110300151,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300151",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "101 passed, 2 skipped in 17.10s"
+    ]
+  },
+  {
+    "name": "Final source / ubuntu-24.04 / Python 3.13",
+    "job_id": 163110300184,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300184",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "103 passed in 4.65s"
+    ]
+  },
+  {
+    "name": "Final source / ubuntu-24.04 / Python 3.11",
+    "job_id": 163110300186,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300186",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "103 passed in 3.16s"
+    ]
+  },
+  {
+    "name": "Final source / ubuntu-24.04 / Python 3.12",
+    "job_id": 163110300219,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300219",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "103 passed in 5.06s"
+    ]
+  },
+  {
+    "name": "Final source / macos-latest / Python 3.11",
+    "job_id": 163110300235,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300235",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "103 passed in 5.40s"
+    ]
+  },
+  {
+    "name": "Final source / windows-latest / Python 3.13",
+    "job_id": 163110300250,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300250",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "101 passed, 2 skipped in 12.32s"
+    ]
+  },
+  {
+    "name": "Final source / windows-latest / Python 3.11",
+    "job_id": 163110300280,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300280",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "101 passed, 2 skipped in 11.01s"
+    ]
+  },
+  {
+    "name": "Final source / windows-latest / Python 3.14",
+    "job_id": 163110300340,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300340",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "101 passed, 2 skipped in 16.16s"
+    ]
+  },
+  {
+    "name": "Final source / macos-latest / Python 3.14",
+    "job_id": 163110300481,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300481",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "103 passed in 5.54s"
+    ]
+  },
+  {
+    "name": "Final source / ubuntu-24.04 / Python 3.14",
+    "job_id": 163110300518,
+    "url": "https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52704113588/job/163110300518",
+    "lines": [
+      "HEAD is now at a6f779c Merge 2db25b259bc8d3077f2848ae8734a8590a764786 into 3b59fd756220d8d39eb801977ad1c60ee1072f8f",
+      "103 passed in 4.46s"
+    ]
+  }
+]

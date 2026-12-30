@@ -1,0 +1,4 @@
+reprocert 1.1.0
+Expected 3 rows | observed 3 | verdict PASS | certificate verified
+Edited report | verification rejected
+Expected 4 rows | observed 3 | verdict FAIL | certificate verified

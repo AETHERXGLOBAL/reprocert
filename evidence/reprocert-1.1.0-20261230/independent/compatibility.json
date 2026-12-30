@@ -1,0 +1,1097 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "platform": "linux",
+    "arch": "x86_64",
+    "non_root": true,
+    "pytest": "8.3.4",
+    "pyyaml": "6.0.3"
+  },
+  "harness": "2f09a9ea10b1470bb9793ebfd3c57a350c9fbf047140c87b315def1c3266a557",
+  "source_sha256_and_bytes": {
+    "original/src/reprocert/__init__.py": [
+      "d61a257538f80b3bbe83713eecdf5223633868db42fd2ab1e437685ee1babae6",
+      49
+    ],
+    "original/src/reprocert/__main__.py": [
+      "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      48
+    ],
+    "original/src/reprocert/attestation.py": [
+      "e660a8a13193c1ed70e5f609337a21358b1761437f99468730e7324e32455997",
+      2245
+    ],
+    "original/src/reprocert/certificate.py": [
+      "ccb18d7e9f1d95d8723919b815963d1f5589f5de49076c8bbe867677106e8484",
+      1051
+    ],
+    "original/src/reprocert/claim.py": [
+      "1254465ec5560083d2caca0f93158559573d31c2bccb5a7c6cab0c2ff75a6c23",
+      7185
+    ],
+    "original/src/reprocert/cli.py": [
+      "17aa0ea3b8857f8c27f7ae78da2a454b54e5c99a983a3ebf1dc35912fbf0d1b8",
+      15586
+    ],
+    "original/src/reprocert/container.py": [
+      "ae3df6fd538d40b33eb34599ed67b3deb07171fc812c3b54433c6dbde40ad4e5",
+      3752
+    ],
+    "original/src/reprocert/doctor.py": [
+      "ebc342220f78a177f8aca937d35cc6ed27e087d2a7d6365d0d0a88fc50c16a24",
+      5060
+    ],
+    "original/src/reprocert/environment.py": [
+      "077745d9b2ba494de2fd8b0b2a1bb0af3ca4727f0f890fdb0fa6a8da24c4e129",
+      2166
+    ],
+    "original/src/reprocert/init_project.py": [
+      "eb1c9becac5997aaa26a453c83fda7585f92b0d7fc8daeb0b5f4932a4d1c4e2d",
+      5234
+    ],
+    "original/src/reprocert/junit.py": [
+      "ce46449da3e637030f4c37309ed47219545fe59d5beb8913d37d460022e9df71",
+      4009
+    ],
+    "original/src/reprocert/policy.py": [
+      "5d91dbdff64cf31bf81873dffdf1f09c7f8d3567706c67e6db22affd0a0a5b4b",
+      7648
+    ],
+    "original/src/reprocert/pytest_adapter.py": [
+      "abd421ce40dfa2647bbb43a2fe2c3a4a4e3f3799d461c5b3815a9b792609a29c",
+      2437
+    ],
+    "original/src/reprocert/runner.py": [
+      "0d16e7d5ed548792cf5a0213ed4b3734af8c5b7127074cb19649eebb7e33f1d5",
+      9841
+    ],
+    "original/src/reprocert/suite.py": [
+      "9716233e9106122c8c98e5edebc9b7c4a2a4bbe60a83a6fdbdd4e740821075cc",
+      5129
+    ],
+    "original/src/reprocert/util.py": [
+      "f291a68bffeb68e24013479d92f62022af03f7e7c55f02b16ffc88abd4f4d72c",
+      1420
+    ],
+    "original/src/reprocert/verification.py": [
+      "d9cf11a688a923937da7a446012b50e36b709ae17ee33e8f75d6d9e6864018c4",
+      4713
+    ],
+    "candidate/src/reprocert/__init__.py": [
+      "6af64651dfb4fde91653d877a9ecb1a784d974fe1f12e6bc1e11cc943e8c115a",
+      49
+    ],
+    "candidate/src/reprocert/__main__.py": [
+      "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      48
+    ],
+    "candidate/src/reprocert/attestation.py": [
+      "e660a8a13193c1ed70e5f609337a21358b1761437f99468730e7324e32455997",
+      2245
+    ],
+    "candidate/src/reprocert/certificate.py": [
+      "ccb18d7e9f1d95d8723919b815963d1f5589f5de49076c8bbe867677106e8484",
+      1051
+    ],
+    "candidate/src/reprocert/claim.py": [
+      "9cb36cec05a6d253fb205daec6689a264278d2faea23007b0497a317f90c9088",
+      9170
+    ],
+    "candidate/src/reprocert/cli.py": [
+      "0840319b9014fced9cb089557174182bd7ebff72be0b0c223053ac69e602f7cd",
+      17885
+    ],
+    "candidate/src/reprocert/container.py": [
+      "4cfa1bf78c6e1e454a5d4d9d32229061457b8671daf8483e6a1811a7826443a0",
+      3957
+    ],
+    "candidate/src/reprocert/destination.py": [
+      "920d0c92abceba05074170a611bfb0d22d7b50d49962ea5e2dafabf2442140ef",
+      1850
+    ],
+    "candidate/src/reprocert/doctor.py": [
+      "12c9eeed258ffbb3b9128a73c4ce471a6e635d367185c799cbbcffe0e43aa066",
+      8072
+    ],
+    "candidate/src/reprocert/environment.py": [
+      "077745d9b2ba494de2fd8b0b2a1bb0af3ca4727f0f890fdb0fa6a8da24c4e129",
+      2166
+    ],
+    "candidate/src/reprocert/init_project.py": [
+      "b3ff04409b8a017568a8fd4b9bd390a04134a0247b1a1c55ef0afd24a35b2bab",
+      8426
+    ],
+    "candidate/src/reprocert/junit.py": [
+      "ce46449da3e637030f4c37309ed47219545fe59d5beb8913d37d460022e9df71",
+      4009
+    ],
+    "candidate/src/reprocert/outputs.py": [
+      "f7ec7980be30d2c0a2f42303493bd285f744cd6f9c63486217b720224240bc53",
+      1803
+    ],
+    "candidate/src/reprocert/policy.py": [
+      "5d91dbdff64cf31bf81873dffdf1f09c7f8d3567706c67e6db22affd0a0a5b4b",
+      7648
+    ],
+    "candidate/src/reprocert/pytest_adapter.py": [
+      "baf266e34e916bc0103ebc892d69d169aa498711b9464f8e4ed493aba79a52da",
+      3015
+    ],
+    "candidate/src/reprocert/runner.py": [
+      "4fe2e7738038c843dcb7d6e514456f3ce8d505baf940176ba8e7f93024c41918",
+      12746
+    ],
+    "candidate/src/reprocert/suite.py": [
+      "9716233e9106122c8c98e5edebc9b7c4a2a4bbe60a83a6fdbdd4e740821075cc",
+      5129
+    ],
+    "candidate/src/reprocert/util.py": [
+      "f291a68bffeb68e24013479d92f62022af03f7e7c55f02b16ffc88abd4f4d72c",
+      1420
+    ],
+    "candidate/src/reprocert/verification.py": [
+      "404c0b286f75d32108a609a41f57f43a9b10c4ab5ff247dbda4c7c3480c5b23a",
+      7890
+    ],
+    "candidate/docs/RUN_OUTPUTS.md": [
+      "f958fda1e5b80ea2bf092bb8079e4e61db46124bdace0effdd0c33712213f8e0",
+      8503
+    ]
+  },
+  "cases": [
+    {
+      "description": "Identify the two imported CLI implementations",
+      "commands": [
+        {
+          "source": "original",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "--version"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "--version"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "description": "Use the actual original benchmark template and preserve prior evidence",
+      "commands": [
+        {
+          "source": "original",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "init",
+            "benchmark"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0
+        },
+        {
+          "source": "original",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "original.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "7314eced1e3cb7d0d2ea8b7de08f6cb94cee32f059c3d8ec88ef7f3d51954a2c"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "original.json",
+            "--claim",
+            "reprocert.yml",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "original.json",
+            "--strict-outputs"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "stderr": "reprocert: Files ['benchmark.json'] could predate the run. Declare each generated file as {output: PATH} in v1 spec.evidence and write it under REPROCERT_OUTPUT_DIR. For an intentional input, list it as a string and use --allow-static-input PATH.\n"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "blocked.json"
+          ],
+          "expected_exit": 4,
+          "actual_exit": 4,
+          "verdict": "ERROR",
+          "certificate_sha256": "c6434ad7b4a35414cf874e604f3e48416ec7d3c73d4f7396a9283f60f735f2d7"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "blocked.json",
+            "--claim",
+            "reprocert.yml",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "clean.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "03013cd833552f05fa30740731bf58b778efdf0e64742809096a487b89fa8b2a"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "clean.json",
+            "--claim",
+            "reprocert.yml",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "description": "Use the actual original pytest template and preserve prior evidence",
+      "commands": [
+        {
+          "source": "original",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "init",
+            "pytest"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0
+        },
+        {
+          "source": "original",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "original.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "4001667c9eacdf6c482edfe1f255e0b9cea29d976f2e1101670058b0185c3059"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "original.json",
+            "--claim",
+            "reprocert.yml",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "original.json",
+            "--strict-outputs"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "stderr": "reprocert: Files ['reprocert-junit.xml'] could predate the run. Declare each generated file as {output: PATH} in v1 spec.evidence and write it under REPROCERT_OUTPUT_DIR. For an intentional input, list it as a string and use --allow-static-input PATH.\n"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "blocked.json"
+          ],
+          "expected_exit": 4,
+          "actual_exit": 4,
+          "verdict": "ERROR",
+          "certificate_sha256": "506cdf0220a0f19a1a7fe25dbe370f3afee88bc41a9d4f78c9de6d252e237841"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "blocked.json",
+            "--claim",
+            "reprocert.yml",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "clean.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "c6c5f7155287c731f981a7308b1f44da38eb7cd908e4d9a372c69b158143d5cf"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "clean.json",
+            "--claim",
+            "reprocert.yml",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "description": "v1 multi-file input, generated claim compatibility, exact Unicode allowlist, old bytes",
+      "commands": [
+        {
+          "source": "original",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "ref.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "3caa9eb202e7a04558aaeca03207a2922ec813b287f3c50eda9505c5bc1e44c9"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "ref.json",
+            "--claim",
+            "old.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "default.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "c9b08fe98700bf97e066eb2b2bf94377d83f03886ca7bf536d7d113cf82e2725"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "strict.json",
+            "--strict-outputs",
+            "--allow-static-input",
+            "measurements 1.tsv"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "stderr": "reprocert: Files ['ملخص.json'] could predate the run. Declare each generated file as {output: PATH} in v1 spec.evidence and write it under REPROCERT_OUTPUT_DIR. For an intentional input, list it as a string and use --allow-static-input PATH.\n"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "strict.json",
+            "--strict-outputs",
+            "--allow-static-input",
+            "measurements 1.tsv",
+            "--allow-static-input",
+            "./ملخص.json"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "stderr": "reprocert: --allow-static-input must exactly match a string in spec.evidence. Unmatched paths include ['./ملخص.json']. Files ['ملخص.json'] could predate the run. Declare each generated file as {output: PATH} in v1 spec.evidence and write it under REPROCERT_OUTPUT_DIR. For an intentional input, list it as a string and use --allow-static-input PATH.\n"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "strict.json",
+            "--strict-outputs",
+            "--allow-static-input",
+            "measurements 1.tsv",
+            "--allow-static-input",
+            "ملخص.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "209952f8eeb816de3356228b386e9ce479e53a559ada6de4f7fef8a4370e5dc7"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "strict.json",
+            "--claim",
+            "old.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "strict.json",
+            "--claim",
+            "old.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 1,
+          "actual_exit": 1,
+          "status": "FAIL"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "description": "v1alpha1 multi-file input, generated claim compatibility, exact Unicode allowlist, old bytes",
+      "commands": [
+        {
+          "source": "original",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "ref.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "9b4b3d51e173adef02dbdb94712f2dea641ba4db9d29bb849ee460db0ce12b84"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "ref.json",
+            "--claim",
+            "old.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "default.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "6098962a1b8505d26eb0e3c6e75f1e30a94ac132022f10d24f09f17c8c6079ea"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "strict.json",
+            "--strict-outputs",
+            "--allow-static-input",
+            "measurements 1.tsv"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "stderr": "reprocert: Files ['ملخص.json'] could predate the run. Declare each generated file as {output: PATH} in v1 spec.evidence and write it under REPROCERT_OUTPUT_DIR. For an intentional input, list it as a string and use --allow-static-input PATH.\n"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "strict.json",
+            "--strict-outputs",
+            "--allow-static-input",
+            "measurements 1.tsv",
+            "--allow-static-input",
+            "./ملخص.json"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "stderr": "reprocert: --allow-static-input must exactly match a string in spec.evidence. Unmatched paths include ['./ملخص.json']. Files ['ملخص.json'] could predate the run. Declare each generated file as {output: PATH} in v1 spec.evidence and write it under REPROCERT_OUTPUT_DIR. For an intentional input, list it as a string and use --allow-static-input PATH.\n"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "old.json",
+            "--json",
+            "-o",
+            "strict.json",
+            "--strict-outputs",
+            "--allow-static-input",
+            "measurements 1.tsv",
+            "--allow-static-input",
+            "ملخص.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "certificate_sha256": "0cc283196b45028b19945a00e2bae3e9ad540b3921d9654178abb38561e1c9c1"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "strict.json",
+            "--claim",
+            "old.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "strict.json",
+            "--claim",
+            "old.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 1,
+          "actual_exit": 1,
+          "status": "FAIL"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "description": "Use the exact first benchmark recipe printed in RUN_OUTPUTS.md",
+      "commands": [
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "doctor",
+            "--strict-outputs",
+            "--allow-static-input",
+            "input.json",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "cert.json",
+            "--strict-outputs",
+            "--allow-static-input",
+            "input.json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "output_directory": "reprocert-run-qrsi_wd2",
+          "certificate_sha256": "970beb72f7a0d3fbb6774eedc7813cdacec4abf50df841e6027f40879b0980fe"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "cert.json",
+            "--claim",
+            "reprocert.yml",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "cert.json",
+            "--strict-outputs"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "stderr": "reprocert: Files ['input.json'] could predate the run. Declare each generated file as {output: PATH} in v1 spec.evidence and write it under REPROCERT_OUTPUT_DIR. For an intentional input, list it as a string and use --allow-static-input PATH.\n"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "reprocert.yml",
+            "--json",
+            "-o",
+            "paused.json",
+            "--strict-outputs",
+            "--allow-static-input",
+            "input.json"
+          ],
+          "expected_exit": 3,
+          "actual_exit": 3,
+          "verdict": "INCONCLUSIVE",
+          "output_directory": "reprocert-run-o9xq3abo",
+          "certificate_sha256": "f1449ee649f8c8f7591393cb07632188551a655f9f8aeea2aefdb7652c596b8c"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "paused.json",
+            "--claim",
+            "reprocert.yml",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "cert.json",
+            "--claim",
+            "reprocert.yml",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "description": "Actual nested pytest reports across failure and pass in same directory",
+      "commands": [
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "pytest",
+            "--workdir",
+            ".",
+            "-o",
+            "failed.json",
+            "--junit",
+            "reports/nested junit.xml",
+            "--json",
+            "--",
+            "-q",
+            "test_fixture.py"
+          ],
+          "expected_exit": 1,
+          "actual_exit": 1,
+          "verdict": "FAIL",
+          "output_directory": "reprocert-run-j6_c1nrj",
+          "certificate_sha256": "e39f0f4934c9f0aef2a8bd402b644a87c4334dc93758bba09fea2c11b2568b77"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "pytest",
+            "--workdir",
+            ".",
+            "-o",
+            "passed.json",
+            "--junit",
+            "reports/nested junit.xml",
+            "--json",
+            "--",
+            "-q",
+            "test_fixture.py"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "verdict": "PASS",
+          "output_directory": "reprocert-run-pe07cgn7",
+          "certificate_sha256": "1cd963505e8bd8710c8fc35f17db96b0cf8f1047ff35dfba3e86afe42e00f969"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "failed.json",
+            "--claim",
+            ".reprocert-pytest-claim.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "passed.json",
+            "--claim",
+            ".reprocert-pytest-claim.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "description": "Unreadable output with producer exit 0 must retain verdict and other evidence",
+      "commands": [
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "claim.json",
+            "--json",
+            "-o",
+            "certificate.json",
+            "--strict-outputs"
+          ],
+          "expected_exit": 3,
+          "actual_exit": 3,
+          "verdict": "INCONCLUSIVE",
+          "output_directory": "reprocert-run-2rr_k__i",
+          "certificate_sha256": "8208bf5a1914d03a11226c14318cd81292415e15edcd3bc0b503751c829c96ee"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "certificate.json",
+            "--claim",
+            "claim.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "description": "Unreadable output with producer exit 9 must retain verdict and other evidence",
+      "commands": [
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "run",
+            "claim.json",
+            "--json",
+            "-o",
+            "certificate.json",
+            "--strict-outputs"
+          ],
+          "expected_exit": 4,
+          "actual_exit": 4,
+          "verdict": "ERROR",
+          "output_directory": "reprocert-run-p14q9bww",
+          "certificate_sha256": "c55a8c6e7e2723e1b61309a1ace116e6f374cf7dde059190c755933e4f34aa89"
+        },
+        {
+          "source": "candidate",
+          "argv": [
+            "python",
+            "-m",
+            "reprocert",
+            "verify",
+            "certificate.json",
+            "--claim",
+            "claim.json",
+            "--evidence-root",
+            ".",
+            "--json"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "status": "PASS"
+        }
+      ],
+      "result": "PASS"
+    }
+  ],
+  "source_changed_during_tests": false,
+  "failed": 0,
+  "invocations": 49
+}

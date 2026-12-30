@@ -1,0 +1,296 @@
+{
+  "harness": "f57e72830d072c8f91c0f3107af363b49aacb583932b7153948523494194881e",
+  "source": {
+    "action.yml": [
+      "edc5e6db9d418a7645340af0aa579d4bbdbcfc6776dce7420169cac41561ca4a",
+      3563
+    ],
+    "src/reprocert/__init__.py": [
+      "6af64651dfb4fde91653d877a9ecb1a784d974fe1f12e6bc1e11cc943e8c115a",
+      49
+    ],
+    "src/reprocert/__main__.py": [
+      "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      48
+    ],
+    "src/reprocert/attestation.py": [
+      "e660a8a13193c1ed70e5f609337a21358b1761437f99468730e7324e32455997",
+      2245
+    ],
+    "src/reprocert/certificate.py": [
+      "ccb18d7e9f1d95d8723919b815963d1f5589f5de49076c8bbe867677106e8484",
+      1051
+    ],
+    "src/reprocert/claim.py": [
+      "9cb36cec05a6d253fb205daec6689a264278d2faea23007b0497a317f90c9088",
+      9170
+    ],
+    "src/reprocert/cli.py": [
+      "ef040542ec69b293f3ffa0299f2211fa742714b8bbb68c9e91b5172929ad32d9",
+      17402
+    ],
+    "src/reprocert/container.py": [
+      "4cfa1bf78c6e1e454a5d4d9d32229061457b8671daf8483e6a1811a7826443a0",
+      3957
+    ],
+    "src/reprocert/doctor.py": [
+      "12c9eeed258ffbb3b9128a73c4ce471a6e635d367185c799cbbcffe0e43aa066",
+      8072
+    ],
+    "src/reprocert/environment.py": [
+      "077745d9b2ba494de2fd8b0b2a1bb0af3ca4727f0f890fdb0fa6a8da24c4e129",
+      2166
+    ],
+    "src/reprocert/init_project.py": [
+      "b23593a19323b6df77f55c0e16a3fea67728abcffc86586eb6070e73c37682b6",
+      8033
+    ],
+    "src/reprocert/junit.py": [
+      "ce46449da3e637030f4c37309ed47219545fe59d5beb8913d37d460022e9df71",
+      4009
+    ],
+    "src/reprocert/outputs.py": [
+      "f7ec7980be30d2c0a2f42303493bd285f744cd6f9c63486217b720224240bc53",
+      1803
+    ],
+    "src/reprocert/policy.py": [
+      "5d91dbdff64cf31bf81873dffdf1f09c7f8d3567706c67e6db22affd0a0a5b4b",
+      7648
+    ],
+    "src/reprocert/pytest_adapter.py": [
+      "c7e8ec04365ee88182f1cd83a2f1107096680ab402451bb54d22f75d370acd7c",
+      2522
+    ],
+    "src/reprocert/runner.py": [
+      "4fe2e7738038c843dcb7d6e514456f3ce8d505baf940176ba8e7f93024c41918",
+      12746
+    ],
+    "src/reprocert/suite.py": [
+      "9716233e9106122c8c98e5edebc9b7c4a2a4bbe60a83a6fdbdd4e740821075cc",
+      5129
+    ],
+    "src/reprocert/util.py": [
+      "f291a68bffeb68e24013479d92f62022af03f7e7c55f02b16ffc88abd4f4d72c",
+      1420
+    ],
+    "src/reprocert/verification.py": [
+      "404c0b286f75d32108a609a41f57f43a9b10c4ab5ff247dbda4c7c3480c5b23a",
+      7890
+    ]
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "linux",
+    "non_root": true,
+    "pyyaml": "6.0.3"
+  },
+  "tests": [
+    {
+      "mode": "strict",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "run",
+        "claim.json",
+        "--json",
+        "-o",
+        "work/report.json",
+        "--strict-outputs",
+        "--allow-static-input",
+        "report.json"
+      ],
+      "destination": "work/report.json",
+      "status": 0,
+      "expected": "nonzero",
+      "producer_ran": true,
+      "claim_unchanged": true,
+      "input_unchanged": false,
+      "action_outputs_written": false,
+      "verification": {
+        "argv": [
+          "python",
+          "-m",
+          "reprocert",
+          "verify",
+          "work/report.json",
+          "--claim",
+          "claim.json",
+          "--evidence-root",
+          "work",
+          "--json"
+        ],
+        "exit": 1,
+        "status": "FAIL"
+      },
+      "result": "FAIL"
+    },
+    {
+      "mode": "check-only",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "run",
+        "claim.json",
+        "--json",
+        "-o",
+        "work/report.json"
+      ],
+      "destination": "work/report.json",
+      "status": 0,
+      "expected": "nonzero",
+      "producer_ran": true,
+      "claim_unchanged": true,
+      "input_unchanged": false,
+      "action_outputs_written": false,
+      "verification": {
+        "argv": [
+          "python",
+          "-m",
+          "reprocert",
+          "verify",
+          "work/report.json",
+          "--claim",
+          "claim.json",
+          "--evidence-root",
+          "work",
+          "--json"
+        ],
+        "exit": 0,
+        "status": "PASS"
+      },
+      "result": "FAIL"
+    },
+    {
+      "mode": "claim",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "run",
+        "claim.json",
+        "--json",
+        "-o",
+        "claim.json",
+        "--strict-outputs",
+        "--allow-static-input",
+        "report.json"
+      ],
+      "destination": "claim.json",
+      "status": 0,
+      "expected": "nonzero",
+      "producer_ran": true,
+      "claim_unchanged": false,
+      "input_unchanged": true,
+      "action_outputs_written": false,
+      "result": "FAIL"
+    },
+    {
+      "mode": "distinct",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "run",
+        "claim.json",
+        "--json",
+        "-o",
+        "report.json",
+        "--strict-outputs",
+        "--allow-static-input",
+        "report.json"
+      ],
+      "destination": "report.json",
+      "status": 0,
+      "expected": 0,
+      "producer_ran": true,
+      "claim_unchanged": true,
+      "input_unchanged": true,
+      "action_outputs_written": false,
+      "verification": {
+        "argv": [
+          "python",
+          "-m",
+          "reprocert",
+          "verify",
+          "report.json",
+          "--claim",
+          "claim.json",
+          "--evidence-root",
+          "work",
+          "--json"
+        ],
+        "exit": 0,
+        "status": "PASS"
+      },
+      "result": "PASS"
+    },
+    {
+      "mode": "action",
+      "argv": [
+        "python",
+        "-c",
+        "<action.yml result step>"
+      ],
+      "destination": "work/report.json",
+      "status": 0,
+      "expected": "nonzero",
+      "producer_ran": true,
+      "claim_unchanged": true,
+      "input_unchanged": false,
+      "action_outputs_written": true,
+      "verification": {
+        "argv": [
+          "python",
+          "-m",
+          "reprocert",
+          "verify",
+          "work/report.json",
+          "--claim",
+          "claim.json",
+          "--evidence-root",
+          "work",
+          "--json"
+        ],
+        "exit": 1,
+        "status": "FAIL"
+      },
+      "result": "FAIL"
+    },
+    {
+      "mode": "action-distinct",
+      "argv": [
+        "python",
+        "-c",
+        "<action.yml result step>"
+      ],
+      "destination": "report.json",
+      "status": 0,
+      "expected": 0,
+      "producer_ran": true,
+      "claim_unchanged": true,
+      "input_unchanged": true,
+      "action_outputs_written": true,
+      "verification": {
+        "argv": [
+          "python",
+          "-m",
+          "reprocert",
+          "verify",
+          "report.json",
+          "--claim",
+          "claim.json",
+          "--evidence-root",
+          "work",
+          "--json"
+        ],
+        "exit": 0,
+        "status": "PASS"
+      },
+      "result": "PASS"
+    }
+  ],
+  "source_changed_during_tests": false,
+  "failed": 4
+}

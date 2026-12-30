@@ -1,0 +1,28 @@
+apiVersion: reprocert.dev/v1
+kind: ReproducibilityClaim
+metadata:
+  id: observer-job-evidence-replay
+  title: The supplied ExecSurface CI extract records ten successful anonymous-open integration checks
+spec:
+  command: [python, check.py]
+  evidence:
+    - job.json
+    - check.py
+    - output: observations.json
+  checks:
+    - id: candidate
+      source: {type: json, path: job.json, pointer: /head}
+      op: eq
+      expected: "bd110390fc9c2706236353a2c39dccae39a84776"
+    - id: job
+      source: {type: json, path: job.json, pointer: /job_id}
+      op: eq
+      expected: 163109715631
+    - id: outcome
+      source: {type: json, path: job.json, pointer: /job_conclusion}
+      op: eq
+      expected: success
+    - id: required-tests
+      source: {type: json, path: observations.json, pointer: /matches}
+      op: eq
+      expected: 10
