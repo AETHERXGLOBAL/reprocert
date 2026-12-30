@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/v1-public-consumer-qualification.yml'
+      - '.github/scripts/check_published_v1.py'
       - 'examples/try_reprocert.py'
   workflow_dispatch:
 
@@ -13,37 +14,79 @@ permissions:
 
 jobs:
   public-pypi-matrix:
-    name: Public PyPI / ${{ matrix.os }} / Python ${{ matrix.python }}
+    name: Public PyPI ${{ matrix.version }} ${{ matrix.distribution }} / ${{ matrix.os }} / Python ${{ matrix.python }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-latest, macos-latest]
         python: ['3.11', '3.12', '3.13', '3.14']
+        version: ['1.1.0']
+        distribution: [bdist_wheel]
+        include:
+          - os: ubuntu-24.04
+            python: '3.13'
+            version: '1.1.0'
+            distribution: sdist
+          - os: ubuntu-24.04
+            python: '3.13'
+            version: '1.0.0'
+            distribution: bdist_wheel
+    env:
+      PACKAGE_VERSION: ${{ matrix.version }}
+      DISTRIBUTION: ${{ matrix.distribution }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
-      - name: Check out only the self-contained example
+      - name: Check out only the release pins and self-contained example
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          sparse-checkout: examples/try_reprocert.py
+          sparse-checkout: |
+            /.github/scripts/check_published_v1.py
+            /examples/try_reprocert.py
           sparse-checkout-cone-mode: false
+
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: ${{ matrix.python }}
 
-      - name: Install exact publicly published v1 release
-        run: python -m pip install --disable-pip-version-check --no-cache-dir "aetherx-reprocert==1.0.0"
+      - name: Fetch the exact public distribution from PyPI and check its hash before installation
+        shell: python
+        run: |
+          import hashlib
+          import os
+          from pathlib import Path
+          import runpy
+          import subprocess
+          import sys
+
+          version = os.environ["PACKAGE_VERSION"]
+          kind = os.environ["DISTRIBUTION"]
+          pins = runpy.run_path(".github/scripts/check_published_v1.py")
+          files = pins["distributions"](version)
+          (filename, digest), = [(name, sha) for name, (package, sha) in files.items() if package == kind]
+          requirement = f"aetherx-reprocert=={version} --hash=sha256:{digest}\n"
+          Path("pin.txt").write_text(requirement, encoding="ascii")
+          pip = [sys.executable, "-m", "pip", "--isolated", "--disable-pip-version-check", "--no-cache-dir"]
+          option = "--only-binary" if kind == "bdist_wheel" else "--no-binary"
+          subprocess.run([*pip, "download", "--index-url", "https://pypi.org/simple",
+                          "--require-hashes", "--no-deps", f"{option}=aetherx-reprocert",
+                          "--dest", "public", "-r", "pin.txt"], check=True)
+          package = Path("public") / filename
+          assert hashlib.sha256(package.read_bytes()).hexdigest() == digest
+          print(f"{digest}  {filename}")
+          subprocess.run([*pip, "install", "--index-url", "https://pypi.org/simple", str(package)], check=True)
 
       - name: Assert installed distribution identity
         shell: python
         run: |
           import importlib.metadata
+          import os
           import reprocert
 
-          assert importlib.metadata.version("aetherx-reprocert") == "1.0.0"
-          assert reprocert.__version__ == "1.0.0"
+          assert importlib.metadata.version("aetherx-reprocert") == os.environ["PACKAGE_VERSION"]
+          assert reprocert.__version__ == os.environ["PACKAGE_VERSION"]
 
       - name: Exercise the documented demo with the released PyPI package
         run: python examples/try_reprocert.py
@@ -52,7 +95,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(reprocert --version | tr -d '\r')" = "reprocert 1.0.0"
+          test "$(reprocert --version | tr -d '\r')" = "reprocert $PACKAGE_VERSION"
           mkdir public-consumer
           cd public-consumer
           reprocert init command --github-actions
@@ -62,12 +105,13 @@ jobs:
           reprocert inspect certificate.json --json > inspect.json
           python - <<'PY'
           import json
+          import os
           import subprocess
           from pathlib import Path
 
           cert = json.loads(Path("certificate.json").read_text(encoding="utf-8"))
           assert cert["apiVersion"] == "reprocert.dev/certificate/v1"
-          assert cert["metadata"]["tool_version"] == "1.0.0"
+          assert cert["metadata"]["tool_version"] == os.environ["PACKAGE_VERSION"]
           assert cert["verdict"] == "PASS"
           generated = Path(".github/workflows/reprocert.yml").read_text(encoding="utf-8")
           assert "AETHERXGLOBAL/reprocert@v1" in generated
@@ -80,19 +124,122 @@ jobs:
               ["reprocert", "verify", "tampered.json", "--claim", "reprocert.yml", "--evidence-root", "."],
               check=False,
           )
-          assert result.returncode != 0, "Tampered public artifact was incorrectly accepted"
+          assert result.returncode == 1, "Expected a verification failure for the modified certificate"
           print("PUBLIC_PYPI_CONSUMER_AND_TAMPER_REJECTION_PASS")
           PY
+
+      - name: Verify fresh and missing benchmark outputs despite a stale passing report
+        if: matrix.version == '1.1.0'
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+          import subprocess
+
+          root = Path("benchmark-consumer")
+          root.mkdir()
+          def cli(*args, expected=0):
+              result = subprocess.run(["reprocert", *args], cwd=root)
+              assert result.returncode == expected, result.returncode
+
+          cli("init", "benchmark")
+          cli("doctor", "--strict-outputs")
+          old = root / "benchmark.json"
+          old.write_text('{"median_ms":1}', encoding="utf-8")
+          directories = set()
+          for code, verdict, command in [
+              (0, "PASS", "import json, os, pathlib; p = pathlib.Path(os.environ['REPROCERT_OUTPUT_DIR']); "
+                          "p.joinpath('benchmark.json').write_text(json.dumps(dict(median_ms=3)))"),
+              (3, "INCONCLUSIVE", "pass"),
+          ]:
+              (root / "benchmark.py").write_text(command, encoding="utf-8")
+              name = f"{verdict}.json"
+              cli("run", "reprocert.yml", "--strict-outputs", "-o", name, expected=code)
+              cert = json.loads((root / name).read_bytes())
+              assert cert["verdict"] == verdict
+              folder = cert["run"]["output_directory"]
+              assert folder not in directories
+              directories.add(folder)
+              expected_paths = [f"{folder}/benchmark.json"] if code == 0 else []
+              assert [entry["path"] for entry in cert["evidence"]] == expected_paths
+              assert old.read_bytes() == b'{"median_ms":1}'
+              cli("verify", name, "--claim", "reprocert.yml", "--evidence-root", ".")
+
+  public-pinned-action:
+    name: Public GitHub Action at the immutable 1.1.0 source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Prepare a standalone output claim with a stale file
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf old > report.txt
+          cat > claim.yml <<'CLAIM'
+          apiVersion: reprocert.dev/v1
+          kind: ReproducibilityClaim
+          metadata: {id: public-pinned-action}
+          spec:
+            command: [python, produce.py]
+            evidence: [{output: report.txt}]
+            checks:
+              - id: fresh
+                source: {type: text, path: report.txt}
+                op: eq
+                expected: current
+          CLAIM
+          cat > produce.py <<'PY'
+          import os
+          from pathlib import Path
+          (Path(os.environ["REPROCERT_OUTPUT_DIR"]) / "report.txt").write_bytes(b"current")
+          PY
+
+      - name: Run the exact released Action against the standalone fixture
+        id: reprocert
+        uses: AETHERXGLOBAL/reprocert@e308e98bd07e577870f78ee968205047ad256516
+        with:
+          claim: claim.yml
+          certificate: action.json
+          python-version: '3.13'
+
+      - name: Verify exported values and run-scoped evidence
+        shell: python
+        env:
+          ACTION_VERDICT: ${{ steps.reprocert.outputs.verdict }}
+          ACTION_CERTIFICATE: ${{ steps.reprocert.outputs.certificate }}
+          ACTION_DIGEST: ${{ steps.reprocert.outputs.certificate-digest }}
+        run: |
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          assert os.environ["ACTION_CERTIFICATE"] == "action.json"
+          cert = json.loads(Path("action.json").read_bytes())
+          assert cert["apiVersion"] == "reprocert.dev/certificate/v1"
+          assert cert["metadata"]["tool_version"] == "1.1.0"
+          assert cert["verdict"] == os.environ["ACTION_VERDICT"] == "PASS"
+          assert cert["integrity"]["certificate_sha256"] == os.environ["ACTION_DIGEST"]
+          directory = cert["run"]["output_directory"]
+          assert [entry["path"] for entry in cert["evidence"]] == [f"{directory}/report.txt"]
+          assert Path(directory, "report.txt").read_bytes() == b"current"
+          assert Path("report.txt").read_bytes() == b"old"
+          subprocess.run(["reprocert", "verify", "action.json", "--claim", "claim.yml",
+                          "--evidence-root", "."], check=True)
 
   public-v1-action:
     name: Public GitHub Action @v1 consumer
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Checkout public consumer fixture
+      - name: Checkout public consumer fixture and channel pin
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /.github/scripts/check_published_v1.py
+            /examples/basic/
+          sparse-checkout-cone-mode: false
 
       - name: Resolve public stable v1 Action
         id: reprocert
@@ -112,33 +259,31 @@ jobs:
           import json
           import os
           from pathlib import Path
+          import runpy
+          import subprocess
 
+          expected = runpy.run_path(".github/scripts/check_published_v1.py")["CHANNEL_VERSION"]
           assert os.environ["ACTION_VERDICT"] == "PASS"
           assert os.environ["ACTION_CERTIFICATE"] == "v1-public-action-certificate.json"
           cert = json.loads(Path(os.environ["ACTION_CERTIFICATE"]).read_text(encoding="utf-8"))
           assert cert["apiVersion"] == "reprocert.dev/certificate/v1"
-          assert cert["metadata"]["tool_version"] == "1.0.0"
+          assert cert["metadata"]["tool_version"] == expected
           assert cert["verdict"] == "PASS"
           assert cert["integrity"]["certificate_sha256"] == os.environ["ACTION_DIGEST"]
-          print("PUBLIC_GITHUB_ACTION_V1_PASS")
+          subprocess.run(["reprocert", "verify", os.environ["ACTION_CERTIFICATE"],
+                          "--claim", "examples/basic/claim.yml", "--evidence-root", "examples/basic"], check=True)
+          print("PUBLIC_GITHUB_ACTION_V1_PASS", expected)
 
-  initial-stable-channel-source:
-    name: Public v1 channel points at exact initial stable release
+  published-release-identity:
+    name: Published GitHub and PyPI releases and approved v1 source
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Verify public v1 and v1.0.0 source refs
-        shell: bash
-        run: |
-          set -euo pipefail
-          git ls-remote --exit-code https://github.com/AETHERXGLOBAL/reprocert.git \
-            refs/heads/v1 refs/tags/v1.0.0 > public-refs.txt
-          python - <<'PY'
-          from pathlib import Path
-
-          refs = {ref: sha for sha, ref in (line.split() for line in Path("public-refs.txt").read_text().splitlines())}
-          required = "1b471deafc747909fb419a05048546bc74bd4c29"
-          assert refs.get("refs/heads/v1") == required, refs
-          assert refs.get("refs/tags/v1.0.0") == required, refs
-          print("PUBLIC_V1_INITIAL_RELEASE_SOURCE_BINDING_PASS")
-          PY
+      - name: Checkout only the read-only release guard
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: /.github/scripts/check_published_v1.py
+          sparse-checkout-cone-mode: false
+      - name: Verify both immutable releases, channel and protections
+        run: python3 .github/scripts/check_published_v1.py
