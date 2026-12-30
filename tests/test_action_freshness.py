@@ -52,6 +52,8 @@ def test_failed_benchmark_preserves_its_report_and_still_fails(tmp_path):
     select = next(s for s in steps if s.get("id") == "report")
     assert "!cancelled()" in select["if"]
     assert "!cancelled()" in steps[-1]["if"]
+    assert "vars.REPROCERT_UPLOAD_EVIDENCE == 'true'" in steps[-1]["if"]
+    assert steps[0]["with"]["persist-credentials"] is False
     assert "steps.report.outputs.path" in steps[-1]["with"]["path"]
     (tmp_path / "benchmark.py").write_text(
         "import os, json\nfrom pathlib import Path\n"
@@ -73,3 +75,16 @@ def test_failed_benchmark_preserves_its_report_and_still_fails(tmp_path):
     report = tmp_path / cert["evidence"][0]["path"]
     report.write_text("{}", encoding="utf-8")
     assert _run(select, tmp_path, CURRENT_DIGEST=digest).returncode != 0
+
+
+def test_pytest_does_not_replace_an_aliased_generated_claim(tmp_path):
+    from reprocert.cli import main
+
+    existing = tmp_path / "data.txt"
+    existing.write_bytes(b"retained")
+    claim = tmp_path / ".reprocert-pytest-claim.json"
+    claim.hardlink_to(existing)
+    cert = tmp_path / "result.json"
+    assert main(["pytest", "--workdir", str(tmp_path), "-o", str(cert)]) == 2
+    assert claim.samefile(existing) and existing.read_bytes() == b"retained"
+    assert not cert.exists()

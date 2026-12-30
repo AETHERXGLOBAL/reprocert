@@ -48,13 +48,19 @@ runs:
         import sys
         import tempfile
 
+        from reprocert.claim import load_claim
         from reprocert.cli import EXIT_BY_VERDICT
+        from reprocert.destination import check_certificate_destination
         from reprocert.verification import load_certificate, verify_certificate
 
         claim = Path(os.environ["REPROCERT_CLAIM"])
         destination = Path(os.environ["REPROCERT_CERTIFICATE"])
-        if destination.resolve() == claim.resolve():
-            raise SystemExit("The certificate must have a separate destination.")
+        try:
+            loaded_claim = load_claim(claim)
+            check_certificate_destination(loaded_claim, destination)
+        except (OSError, ValueError) as exc:
+            print(f"reprocert: {exc}", file=sys.stderr)
+            raise SystemExit(2)
         destination.parent.mkdir(parents=True, exist_ok=True)
         # An invalid claim or a failed runner must never reuse an old PASS.
         with tempfile.TemporaryDirectory(dir=destination.parent) as directory:
@@ -74,6 +80,11 @@ runs:
             )
             if verification["status"] != "PASS":
                 raise SystemExit("Certificate verification failed.")
+            try:
+                check_certificate_destination(loaded_claim, destination, cert)
+            except (OSError, ValueError) as exc:
+                print(f"reprocert: {exc}", file=sys.stderr)
+                raise SystemExit(2)
             candidate.replace(destination)
 
         digest = cert["integrity"]["certificate_sha256"]

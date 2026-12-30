@@ -20,6 +20,23 @@
 
 ---
 
+## Try a claim in one minute
+
+Use Python 3.11–3.14 in a fresh virtual environment. Run these commands from a checkout containing [the example](examples/try_reprocert.py). The example uses a temporary directory and only needs the installed package.
+
+```sh
+python -m pip install "aetherx-reprocert==1.0.0"
+python examples/try_reprocert.py
+```
+
+| What you change | What you should see |
+| --- | --- |
+| Expect three rows, produce three | PASS and a verified certificate |
+| Edit the saved report after the run | Verification rejects the changed file |
+| Expect four rows, produce three | FAIL and a verified certificate of the failure |
+
+**Source build** — Version 1.1.0 is under qualification. To try it in a separate virtual environment, run `python -m pip install .` from this checkout, then run the same example. See [how to migrate existing projects](docs/RUN_OUTPUTS.md). The published 1.0.0 package and Action require clean workspaces for generated reports.
+
 ## Why developers use it
 
 Technical claims often live in README text, benchmark screenshots, CI logs or one-off scripts. ReproCert turns the claim and its evidence path into something another developer can execute and verify.
@@ -149,7 +166,9 @@ You do **not** need to redesign your project around ReproCert. The preferred fir
 
 You can also read the public adopter call in [Issue #7](https://github.com/AETHERXGLOBAL/reprocert/issues/7).
 
-## Example claim
+## Example claim for the 1.1.0 source build
+
+The producer writes `results.json` into `REPROCERT_OUTPUT_DIR` after measuring the median. The 1.0.0 runner rejects the new output syntax. See the [complete example](docs/RUN_OUTPUTS.md) for the code and commands.
 
 ```yaml
 apiVersion: reprocert.dev/v1
@@ -161,7 +180,7 @@ spec:
   command: [python, benchmark.py]
   timeout_seconds: 60
   evidence:
-    - results.json
+    - output: results.json
   checks:
     - id: latency
       source:

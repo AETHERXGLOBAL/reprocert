@@ -94,7 +94,10 @@ candidate commit in an isolated test, or wait for the release.
 
 The Action stages a new certificate, checks the process status, claim,
 certificate and files, and exposes a digest only for that invocation.
-A failed verdict still fails the job. The default project-root scaffold
+A failed verdict still fails the job. Artifact upload is off by default. Set the
+repository variable `REPROCERT_UPLOAD_EVIDENCE` to `true` only after reviewing
+the claim, command arguments, report and certificate excerpts. When enabled,
+the project-root scaffold
 selects the current benchmark JSON or pytest XML by its exact recorded
 path, rechecks the files and retains the claim and certificate on non-PASS
 outcomes. It never searches earlier run directories. For other layouts,

@@ -342,19 +342,18 @@ def _collect_evidence(
     for rel in paths:
         try:
             path = _evidence_path(working_dir, rel, output_stats)
+            if not path.is_file():
+                errors.append(f"evidence missing: {rel}")
+                continue
+            digest = sha256_file(path)
+            size = path.stat().st_size
         except EvidenceResolutionError as exc:
             errors.append(str(exc))
             continue
-        if not path.is_file():
-            errors.append(f"evidence missing: {rel}")
+        except OSError:
+            errors.append(f"evidence unreadable: {rel}")
             continue
-        records.append(
-            {
-                "path": rel,
-                "sha256": sha256_file(path),
-                "size": path.stat().st_size,
-            }
-        )
+        records.append({"path": rel, "sha256": digest, "size": size})
     records.sort(key=lambda item: item["path"])
     return records, errors
 

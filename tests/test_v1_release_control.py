@@ -33,9 +33,14 @@ def test_release_workflow_uses_trusted_publishing_and_pinned_actions() -> None:
     assert "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c" in workflow
 
 
-def test_final_source_identity_is_stable_but_not_publication_by_itself() -> None:
+def test_candidate_source_version_does_not_move_the_public_channel() -> None:
+    from reprocert import __version__
+
     data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
-    assert data["project"]["version"] == "1.0.0"
+    assert data["project"]["version"] == __version__ == "1.1.0"
+    published = Path(".github/scripts/check_published_v1.py").read_text(encoding="utf-8")
+    assert "refs/tags/v1.0.0" in published
+    assert "refs/tags/v1.1.0" not in published
     assert "Development Status :: 5 - Production/Stable" in data["project"]["classifiers"]
 
 

@@ -6,22 +6,81 @@ This source revision adds outputs to v1. The published 1.0.0 runner rejects
 the new object syntax. Use a runner and verifier built from a revision with
 output support, including in CI.
 
-## Benchmark migration
+## Check a customized claim before running it
 
-Run `reprocert init benchmark` in a fresh directory to inspect the template.
-For an existing project, edit the claim and producer together. Preserve your
-command, metric and threshold. In `spec.evidence`, change
-`- benchmark.json` to `- output: benchmark.json`. The check keeps its logical
-path. A complete example is shown below.
+Use the same strict options with both commands. The first checks the
+declarations without launching the claim. The second checks the exact
+claim it will execute, even if the file changed after `doctor`.
+
+```sh
+reprocert doctor --claim my-claim.yml --strict-outputs --json
+reprocert run my-claim.yml --strict-outputs -o certificate.json
+```
+
+Strict mode checks file sources and all evidence entries, regardless of
+claim ID, filename, extension or whether the file already exists. It
+also catches older file checks missing from `spec.evidence`. A missing
+claim or a failed preflight makes `doctor` exit 1. A refused `run` exits
+2 before executing the command or writing a certificate. It leaves any
+earlier certificate untouched. Check the exit code before consuming files.
+
+For each path flagged by `doctor`, choose its role.
+
+- For a new result, use `apiVersion: reprocert.dev/v1`, declare
+  `- output: report.json` and change the producer to write inside
+  `REPROCERT_OUTPUT_DIR`. For [pytest and JUnit](PYTEST.md), pass
+  `"${REPROCERT_OUTPUT_DIR}/report.xml"` as the argument after
+  `--junitxml` and declare `- output: report.xml`.
+- For a supplied input, declare a string such as `- input.json` and add
+  `--allow-static-input input.json` to both commands. Repeat for each
+  input. The option requires `--strict-outputs` and matches the exact
+  claim spelling. No globbing, aliases or implicit exceptions apply.
+
+The preflight never rewrites a claim. It applies to that `doctor` or
+`run` invocation only. It does not persist in a certificate, apply to
+`suite`, or override the [legacy template guard](#compatibility-and-limits).
+Claims using only process observations such as stdout need no file
+declarations.
+
+## Try a benchmark with one supplied input
+
+Create these three files in an empty directory. This example times a
+small sort to demonstrate the workflow. Choose an appropriate workload
+and threshold for your own project.
+
+**input.json**
+
+```json
+[20, 8, 2, 5, 12, 3]
+```
+
+**benchmark.py**
+
+```python
+import json
+import os
+from pathlib import Path
+from statistics import median
+from timeit import repeat
+
+values = json.loads(Path("input.json").read_text(encoding="utf-8"))
+seconds = repeat(lambda: sorted(values), number=100, repeat=7)
+result = {"median_ms": median(seconds) * 1000 / 100}
+target = Path(os.environ["REPROCERT_OUTPUT_DIR"]) / "benchmark.json"
+target.write_text(json.dumps(result), encoding="utf-8")
+```
+
+**reprocert.yml**
 
 ```yaml
 apiVersion: reprocert.dev/v1
 kind: ReproducibilityClaim
 metadata:
-  id: latency
+  id: sort-latency
 spec:
   command: [python, benchmark.py]
   evidence:
+    - input.json
     - output: benchmark.json
   checks:
     - id: median
@@ -30,16 +89,27 @@ spec:
       expected: 1000
 ```
 
-Write the result in `benchmark.py` after measuring `median_ms`.
-
-```python
-import json
-import os
-from pathlib import Path
-
-result = Path(os.environ["REPROCERT_OUTPUT_DIR"]) / "benchmark.json"
-result.write_text(json.dumps({"median_ms": median_ms}), encoding="utf-8")
+```sh
+reprocert doctor --strict-outputs --allow-static-input input.json
+reprocert run reprocert.yml --strict-outputs --allow-static-input input.json -o cert.json
+reprocert verify cert.json --claim reprocert.yml --evidence-root .
 ```
+
+Try removing `--allow-static-input input.json` from the run command.
+The preflight will refuse the unclassified file. Restoring the flag
+authorizes only that input. If the command exits successfully without
+writing `benchmark.json`, the verdict is `INCONCLUSIVE` even with an
+older passing report on disk.
+
+## Benchmark migration
+
+Run `reprocert init benchmark` in a fresh directory to inspect the template.
+For an existing project, edit the claim and producer together. Preserve your
+command, metric and threshold. In `spec.evidence`, change
+`- benchmark.json` to `- output: benchmark.json`. Keep the check's logical
+path. After taking a measurement, write the result to
+`Path(os.environ["REPROCERT_OUTPUT_DIR"]) / "benchmark.json"` as in the
+[complete example](#try-a-benchmark-with-one-supplied-input).
 
 Leave the file absent when measurement is skipped. Writing to a fixed
 `benchmark.json` in the project root cannot satisfy the new claim.
@@ -108,3 +178,12 @@ other processes, or modify files while they are being read. Run trusted
 commands with exclusive write access to their own outputs, and finish
 writing before exit. Offline verification cannot establish when data was
 measured, authenticate a producer, or rule out concurrent modification.
+
+## Certificate destinations
+
+Choose a separate file for each certificate. The 1.1.0 CLI checks the
+destination for `run` before execution and before saving, including paths
+used only by checks. The Action checks its final destination as well.
+The native pytest CLI protects the generated claim and JUnit paths. Keep
+the generated claim in an isolated working directory for concurrent runs.
+For a suite, set a separate report and certificate directory yourself.

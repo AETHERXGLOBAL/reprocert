@@ -129,7 +129,13 @@ def verify_certificate(
                 )
                 continue
 
-            actual = sha256_file(path)
+            try:
+                actual = sha256_file(path)
+            except OSError:
+                checks.append(
+                    _result(f"evidence:{rel}", False, record.get("sha256"), "unreadable")
+                )
+                continue
             checks.append(
                 _result(
                     f"evidence:{rel}",

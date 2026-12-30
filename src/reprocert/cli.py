@@ -9,7 +9,8 @@ from typing import Any
 from . import __version__
 from .attestation import PREDICATE_TYPE, predicate_from_certificate
 from .claim import ClaimError, load_claim
-from .doctor import run_doctor
+from .destination import check_certificate_destination, require_separate_destination
+from .doctor import check_output_declarations, run_doctor
 from .init_project import InitError, initialize_project
 from .policy import PolicyError, evaluate_policy, load_policy
 from .pytest_adapter import run_pytest_adapter
@@ -24,6 +25,22 @@ EXIT_BY_VERDICT = {
     "INCONCLUSIVE": 3,
     "ERROR": 4,
 }
+
+
+def _add_output_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--strict-outputs",
+        action="store_true",
+        help="Require run outputs or explicitly allowed inputs for all file paths",
+    )
+    parser.add_argument(
+        "--allow-static-input",
+        action="append",
+        metavar="PATH",
+        default=[],
+        help="With --strict-outputs, allow one exact string path from spec.evidence. "
+        "Repeat for each input",
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -56,14 +73,21 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser(
         "doctor",
         help="Check whether the current project is ready to use ReproCert",
+        epilog="reprocert doctor --strict-outputs --allow-static-input input.json",
     )
     p.add_argument("--root", default=".")
     p.add_argument("--claim")
     p.add_argument("--require-docker", action="store_true")
+    _add_output_options(p)
     p.add_argument("--json", action="store_true")
 
-    p = sub.add_parser("run", help="Run one claim and emit a certificate")
+    p = sub.add_parser(
+        "run",
+        help="Run one claim and emit a certificate",
+        epilog="reprocert run reprocert.yml --strict-outputs --allow-static-input input.json",
+    )
     p.add_argument("claim")
+    _add_output_options(p)
     p.add_argument("--output", "-o", default="reprocert-certificate.json")
     p.add_argument("--json", action="store_true")
 
@@ -199,6 +223,8 @@ def _doctor(args: argparse.Namespace) -> int:
         args.root,
         claim_path=args.claim,
         require_docker=args.require_docker,
+        strict_outputs=args.strict_outputs,
+        allowed_static_inputs=tuple(args.allow_static_input),
     )
     if args.json:
         print(json.dumps(result, sort_keys=True))
@@ -214,8 +240,17 @@ def _doctor(args: argparse.Namespace) -> int:
 
 def _run(args: argparse.Namespace) -> int:
     claim = load_claim(args.claim)
-    certificate = run_claim(claim)
+    preflight = check_output_declarations(
+        claim,
+        strict_outputs=args.strict_outputs,
+        allowed_static_inputs=tuple(args.allow_static_input),
+    )
+    if preflight is not None and preflight.status == "FAIL":
+        raise ClaimError(preflight.detail)
     output = Path(args.output)
+    check_certificate_destination(claim, output)
+    certificate = run_claim(claim)
+    check_certificate_destination(claim, output, certificate)
     _write_json(output, certificate)
 
     summary = _certificate_summary(certificate, output)
@@ -228,12 +263,17 @@ def _pytest(args: argparse.Namespace) -> int:
     if pytest_args and pytest_args[0] == "--":
         pytest_args = pytest_args[1:]
 
+    output = Path(args.output)
+    work = Path(args.workdir)
+    protected = [work / ".reprocert-pytest-claim.json", work / args.junit]
+    require_separate_destination(output, protected)
     certificate, generated_claim = run_pytest_adapter(
         working_directory=args.workdir,
         pytest_args=pytest_args,
         junit_path=args.junit,
     )
-    output = Path(args.output)
+    protected.extend(work / item["path"] for item in certificate["evidence"])
+    require_separate_destination(output, protected)
     _write_json(output, certificate)
 
     summary = {

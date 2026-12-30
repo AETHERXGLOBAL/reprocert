@@ -179,6 +179,11 @@ Run locally:
     reprocert run reprocert.yml -o reprocert-certificate.json
     reprocert verify reprocert-certificate.json --claim reprocert.yml --evidence-root .
 
+Generated GitHub workflows leave evidence uploads off by default.
+Review claims, arguments, outputs and certificate excerpts for private data.
+To retain these artifacts, set the repository variable REPROCERT_UPLOAD_EVIDENCE
+to true after review. Keep the native test or application gate in place.
+
 Edit reprocert.yml so the command and evidence describe your real project.
 ReproCert is a verification layer; it does not replace your existing test,
 benchmark, build, or research workflow.
@@ -212,6 +217,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
@@ -257,7 +264,7 @@ jobs:
                       break
 
       - name: Upload claim, certificate and available report
-        if: ${{ !cancelled() && steps.report.outcome == 'success' }}
+        if: ${{ !cancelled() && vars.REPROCERT_UPLOAD_EVIDENCE == 'true' && steps.report.outcome == 'success' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: reprocert-certificate

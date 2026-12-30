@@ -200,3 +200,49 @@ def test_container_uses_the_mounted_output_path(tmp_path: Path) -> None:
     assert command[command.index("--env") + 1] == "REPROCERT_OUTPUT_DIR=/workspace/reprocert-run-fixture"
     assert "--read-only" in command
     assert command[-2:] == [profile["image"], "tool"]
+
+
+def _deny_digest(path: Path) -> str:
+    raise PermissionError("do not export host details")
+
+
+@pytest.mark.parametrize(("exit_code", "expected"), [(0, "INCONCLUSIVE"), (19, "ERROR")])
+def test_unreadable_result_preserves_native_error_precedence(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, exit_code: int, expected: str,
+) -> None:
+    raw = _benchmark(tmp_path)
+    (tmp_path / "benchmark.py").write_text(
+        'import os\nfrom pathlib import Path\n'
+        '(Path(os.environ["REPROCERT_OUTPUT_DIR"]) / "benchmark.json")'
+        '.write_text(\'{"median_ms": 1}\')\n'
+        f'raise SystemExit({exit_code})\n',
+        encoding="utf-8",
+    )
+    claim = load_claim(_save(tmp_path, raw))
+    monkeypatch.setattr("reprocert.runner.sha256_file", _deny_digest)
+    cert = run_claim(claim)
+    assert cert["verdict"] == expected
+    assert cert["evidence"] == []
+    assert cert["diagnostics"] == [
+        "evidence unreadable: " + cert["run"]["output_directory"] + "/benchmark.json"
+    ]
+    assert verify_certificate(cert, claim_path=claim.path, evidence_root=tmp_path)["status"] == "PASS"
+
+
+def test_unreadable_evidence_fails_verification(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    raw = _benchmark(tmp_path)
+    (tmp_path / "benchmark.py").write_text(
+        'import os\nfrom pathlib import Path\n'
+        '(Path(os.environ["REPROCERT_OUTPUT_DIR"]) / "benchmark.json")'
+        '.write_text(\'{"median_ms": 1}\')\n',
+        encoding="utf-8",
+    )
+    claim = load_claim(_save(tmp_path, raw))
+    cert = run_claim(claim)
+    assert cert["verdict"] == "PASS"
+    monkeypatch.setattr("reprocert.verification.sha256_file", _deny_digest)
+    result = verify_certificate(cert, claim_path=claim.path, evidence_root=tmp_path)
+    assert result["status"] == "FAIL"
+    assert result["checks"][-1]["status"] == "FAIL"

@@ -1,19 +1,17 @@
 # Claim Format
 
-The current claim API is:
-
-`reprocert.dev/v1alpha1`
+Use `reprocert.dev/v1` for new claims. Legacy `reprocert.dev/v1alpha1` claims remain readable and take string inputs only.
 
 ## Minimal structure
 
 ```yaml
-apiVersion: reprocert.dev/v1alpha1
+apiVersion: reprocert.dev/v1
 kind: ReproducibilityClaim
 metadata:
   id: unique-claim-id
   title: Human-readable title
 spec:
-  command: [python, experiment.py]
+  command: [python, -c, "print('Checking supplied data')"]
   timeout_seconds: 300
   evidence:
     - results.json
@@ -35,12 +33,16 @@ spec:
 
 `spec.evidence` lists files whose SHA-256 and size will be recorded in the certificate.
 
-Paths must remain within the declared working directory.
+Paths must remain within the declared working directory. In this example,
+`results.json` is an existing input such as `{"value": 7}`. For a generated file,
+the 1.1.0 candidate adds `- output: results.json` and a separate output
+directory for the producer. See [run outputs](RUN_OUTPUTS.md).
 
 ## Observation source types
 
 - `json` — read JSON and optionally resolve a JSON Pointer;
 - `text` — read UTF-8 text;
+- `junit` — read a named test metric from JUnit XML;
 - `stdout` / `stderr` — observe process output;
 - `exit_code` — observe process exit state;
 - `file_sha256` — observe exact file digest;
@@ -52,4 +54,4 @@ Paths must remain within the declared working directory.
 
 `approx` requires a non-negative `abs_tolerance`.
 
-The normative machine-readable shape is in [schemas/claim-v1alpha1.schema.json](../schemas/claim-v1alpha1.schema.json).
+See the [v1 schema](../schemas/claim-v1.schema.json) and the [legacy schema](../schemas/claim-v1alpha1.schema.json).

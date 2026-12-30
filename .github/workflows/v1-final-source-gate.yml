@@ -56,8 +56,8 @@ jobs:
           import tomllib
           from pathlib import Path
           data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
-          assert data["project"]["version"] == "1.0.0"
-          assert reprocert.__version__ == "1.0.0"
+          assert data["project"]["version"] == "1.1.0"
+          assert reprocert.__version__ == "1.1.0"
           assert "Development Status :: 5 - Production/Stable" in data["project"]["classifiers"]
       - name: Run complete test suite
         run: pytest
@@ -138,7 +138,7 @@ jobs:
           assert old["apiVersion"] == "reprocert.dev/certificate/v1alpha1"
           assert new["apiVersion"] == "reprocert.dev/certificate/v1"
           assert old["claim"]["sha256"] == new["claim"]["sha256"]
-          assert new["metadata"]["tool_version"] == "1.0.0"
+          assert new["metadata"]["tool_version"] == "1.1.0"
           assert new["verdict"] == "PASS"
           PY
 
@@ -161,11 +161,11 @@ jobs:
           set -euo pipefail
           python -m pip install 'build>=1.2,<2'
           python -m build
-          wheel="$(find dist -maxdepth 1 -name 'aetherx_reprocert-1.0.0-*.whl' -print -quit)"
+          wheel="$(find dist -maxdepth 1 -name 'aetherx_reprocert-1.1.0-*.whl' -print -quit)"
           test -n "$wheel"
-          test -f dist/aetherx_reprocert-1.0.0.tar.gz
+          test -f dist/aetherx_reprocert-1.1.0.tar.gz
           python -m pip install "$wheel"
-          test "$(reprocert --version | tr -d '\r')" = "reprocert 1.0.0"
+          test "$(reprocert --version | tr -d '\r')" = "reprocert 1.1.0"
       - name: Zero-contact built-wheel rehearsal
         shell: bash
         run: |
@@ -179,3 +179,30 @@ jobs:
           reprocert run reprocert.yml -o certificate.json
           reprocert verify certificate.json --claim reprocert.yml --evidence-root .
           reprocert inspect certificate.json --json > inspect.json
+
+      - name: Verify the previous stable certificate with both new distributions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/previous"
+          python -m venv "$RUNNER_TEMP/from-source"
+          old="$RUNNER_TEMP/previous/bin"
+          rebuilt="$RUNNER_TEMP/from-source/bin"
+          "$old/python" -m pip install --no-cache-dir aetherx-reprocert==1.0.0
+          "$rebuilt/python" -m pip install --no-cache-dir dist/aetherx_reprocert-1.1.0.tar.gz
+          test "$("$old/reprocert" --version)" = 'reprocert 1.0.0'
+          test "$("$rebuilt/reprocert" --version)" = 'reprocert 1.1.0'
+          python examples/try_reprocert.py
+          "$rebuilt/python" examples/try_reprocert.py
+          sha256sum dist/*.whl dist/*.tar.gz
+          mkdir "$RUNNER_TEMP/existing"
+          cd "$RUNNER_TEMP/existing"
+          "$old/reprocert" init command
+          "$old/reprocert" run reprocert.yml -o old.json
+          sha256sum old.json reprocert.yml > original.sha256
+          reprocert verify old.json --claim reprocert.yml --evidence-root .
+          "$rebuilt/reprocert" verify old.json --claim reprocert.yml --evidence-root .
+          sha256sum -c original.sha256
+          reprocert run reprocert.yml -o new.json --strict-outputs
+          "$old/reprocert" verify new.json --claim reprocert.yml --evidence-root .
+          echo "VERIFIED 1.0.0 and 1.1.0 shared command contract"
