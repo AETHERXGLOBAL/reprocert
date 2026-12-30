@@ -42,7 +42,7 @@ def test_both_releases_and_separately_authorized_channel_are_pinned() -> None:
     assert published["REFS"] == {
         "refs/tags/v1.0.0": "1b471deafc747909fb419a05048546bc74bd4c29",
         "refs/tags/v1.1.0": "e308e98bd07e577870f78ee968205047ad256516",
-        "refs/heads/v1": "1b471deafc747909fb419a05048546bc74bd4c29",
+        "refs/heads/v1": "e308e98bd07e577870f78ee968205047ad256516",
     }
     releases = published["RELEASES"]
     assert releases["1.0.0"].github_id == 407266279

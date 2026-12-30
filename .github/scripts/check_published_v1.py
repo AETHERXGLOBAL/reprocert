@@ -35,7 +35,7 @@ RELEASES = {
         "24ca2b3796c21589478384dec97a456ba3ef9d010d7c6d526fff36dc8b19f412",
     ),
 }
-CHANNEL_VERSION = "1.0.0"
+CHANNEL_VERSION = "1.1.0"
 REFS = {
     "refs/heads/v1": RELEASES[CHANNEL_VERSION].source,
     **{f"refs/tags/v{version}": release.source for version, release in RELEASES.items()},
