@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-30",
+  "classification": "Internal release closeout and external evaluation intake. No external evaluation inferred.",
+  "pull_request": "https://github.com/AETHERXGLOBAL/reprocert/pull/50",
+  "reviewed_head": "9499167303ed909a439bb2fd731fded81ccffe24",
+  "base": "edd9f60f044abbe50bf6867091888bfd3a2d6a55",
+  "reviewed_files": [
+    {
+      "path": "README.md",
+      "size": 17267,
+      "sha": "88fbbc5f921f3cc77b7c8507991bc4e2e0cc2d6f",
+      "sha256": "81b4aded48385609a93e9cd4bcb94230e9005460b305f591b3c4a0f605db06ea"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/first-run.yml",
+      "size": 2742,
+      "sha": "e66a25c53a9ed4d64ac39beb8ddacf6238048ef2",
+      "sha256": "b8272958d338ecff001a84055a371bb73b63be63eabaf20315271401b9a93e56"
+    }
+  ],
+  "release_checks": [
+    {
+      "release": "https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0",
+      "release_id": 503592599,
+      "published": "2026-12-30T07:48:15Z",
+      "tag": "v1.1.0",
+      "commit": "e308e98bd07e577870f78ee968205047ad256516",
+      "channel_ref": "refs/heads/v1",
+      "channel_commit": "e308e98bd07e577870f78ee968205047ad256516",
+      "documentation": "https://github.com/AETHERXGLOBAL/reprocert/pull/49",
+      "documentation_merged": true,
+      "record": "https://github.com/AETHERXGLOBAL/reprocert/tree/3a7fb40c63546dfe55c4ec0a5f98f4e7671c7331/evidence/public-1.1.0-20261230",
+      "manifest_sha256": "35a79155a90a5c045ef31f10edb1def1b9feadbbbafe7eedb53e934150a0b70a",
+      "files_with_manifest": 22,
+      "manifest_entries_match_tree": true,
+      "scope": "Compared the published manifest with the PR digest and the Git blob identifiers and sizes with the retained evidence tree. This closeout does not rebuild the release."
+    }
+  ],
+  "public_intake": [
+    {
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/issues/7",
+      "title": "Try ReproCert 1.1.0 with a pytest suite you maintain · first results welcome",
+      "state": "open",
+      "recorded_update": "2026-12-30T09:28:22Z",
+      "body_sha256": "6026e414cac0634f4799a42292267d028b6d214089032d6450397341bbbbb83e"
+    },
+    {
+      "url": "https://github.com/AETHERXGLOBAL/reprocert/issues/17",
+      "title": "ReproCert 1.1.0 · independent runs and public integration evidence",
+      "state": "open",
+      "recorded_update": "2026-12-30T09:28:26Z",
+      "body_sha256": "173a13ed6f31fcba5ca226abff8184da59b4c57d9748a28856b0e961b6e7bbad"
+    }
+  ],
+  "scope": "Issue body digests identify the initial publication. Public discussions and intake pages are mutable. No personal data, private submissions or contact lists are included."
+}

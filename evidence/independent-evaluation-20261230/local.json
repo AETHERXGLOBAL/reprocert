@@ -1,0 +1,6 @@
+{
+  "interpreter": "Python 3.12",
+  "command": "python3 adopt-check.py reprocert /path/to/reviewed-checkout",
+  "exit": 0,
+  "stdout": "{\"repository\": \"reprocert\", \"version\": \"1.1.0\", \"form\": \"first-run.yml\", \"fields\": 7, \"local_schema\": \"PASS\", \"routing\": \"PASS\", \"early_stop_option\": \"PASS\", \"scope\": \"Local YAML and link assertions. Live form submission excluded.\"}\n"
+}

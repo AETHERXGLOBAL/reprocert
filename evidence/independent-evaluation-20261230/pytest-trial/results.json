@@ -1,0 +1,177 @@
+{
+  "started_utc": "2026-12-30T09:25:13.888288+00:00",
+  "scope": "Internal synthetic source check",
+  "source": {
+    "tag": "v1.1.0",
+    "commit": "e308e98bd07e577870f78ee968205047ad256516",
+    "src/reprocert": "a92bfc74288b2fecd49977c5cdcfb7e3d5bd7e2f",
+    "matched_python_files": 19
+  },
+  "environment": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "python": "3.12.16",
+    "pytest": "8.3.4",
+    "PyYAML": "6.0.3",
+    "pytest_plugin_autoload": false
+  },
+  "commands": [
+    {
+      "step": "version",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "--version"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "stdout": "reprocert 1.1.0\n",
+      "stderr": ""
+    },
+    {
+      "step": "passing",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "pytest",
+        "--workdir",
+        ".",
+        "--output",
+        "pytest-certificate.json",
+        "--",
+        "-q"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "stdout": "ReproCert verdict: PASS\nCertificate: pytest-certificate.json\nDigest: affa6c2807ed85c5e80116769560a0fc7cea237f7bc6f99b4c31cf94dff2d1c5\n",
+      "stderr": ""
+    },
+    {
+      "step": "passing_verify",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "verify",
+        "pytest-certificate.json",
+        "--claim",
+        ".reprocert-pytest-claim.json",
+        "--evidence-root",
+        "."
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "stdout": "Certificate verification: PASS\n- PASS: certificate_digest\n- PASS: verdict_consistency\n- PASS: claim_digest\n- PASS: output_bindings\n- PASS: evidence:reprocert-run-jv_096p3/.reprocert-pytest-junit.xml\nThis verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.\n",
+      "stderr": ""
+    },
+    {
+      "step": "passing_changed_xml",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "verify",
+        "pytest-certificate.json",
+        "--claim",
+        ".reprocert-pytest-claim.json",
+        "--evidence-root",
+        "."
+      ],
+      "expected_exit": 1,
+      "exit": 1,
+      "stdout": "Certificate verification: FAIL\n- PASS: certificate_digest\n- PASS: verdict_consistency\n- PASS: claim_digest\n- PASS: output_bindings\n- FAIL: evidence:reprocert-run-jv_096p3/.reprocert-pytest-junit.xml\nThis verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.\n",
+      "stderr": ""
+    },
+    {
+      "step": "failing",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "pytest",
+        "--workdir",
+        ".",
+        "--output",
+        "pytest-certificate.json",
+        "--",
+        "-q"
+      ],
+      "expected_exit": 1,
+      "exit": 1,
+      "stdout": "ReproCert verdict: FAIL\nCertificate: pytest-certificate.json\nDigest: 41094b63589dcdaa3620fe972fa5af2153201c43b49670e905bfa8c4b2cbe055\n",
+      "stderr": ""
+    },
+    {
+      "step": "failing_verify",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "verify",
+        "pytest-certificate.json",
+        "--claim",
+        ".reprocert-pytest-claim.json",
+        "--evidence-root",
+        "."
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "stdout": "Certificate verification: PASS\n- PASS: certificate_digest\n- PASS: verdict_consistency\n- PASS: claim_digest\n- PASS: output_bindings\n- PASS: evidence:reprocert-run-8ys3fyut/.reprocert-pytest-junit.xml\nThis verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.\n",
+      "stderr": ""
+    },
+    {
+      "step": "failing_changed_xml",
+      "argv": [
+        "python",
+        "-m",
+        "reprocert",
+        "verify",
+        "pytest-certificate.json",
+        "--claim",
+        ".reprocert-pytest-claim.json",
+        "--evidence-root",
+        "."
+      ],
+      "expected_exit": 1,
+      "exit": 1,
+      "stdout": "Certificate verification: FAIL\n- PASS: certificate_digest\n- PASS: verdict_consistency\n- PASS: claim_digest\n- PASS: output_bindings\n- FAIL: evidence:reprocert-run-8ys3fyut/.reprocert-pytest-junit.xml\nThis verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.\n",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "fixture": "def test_behavior():\n    assert True\n",
+      "pytest_exit": 0,
+      "verdict": "PASS",
+      "junit": "reprocert-run-jv_096p3/.reprocert-pytest-junit.xml",
+      "original_sha256": "736257e7b1801b93a5392224ad86345c6ecd747b685972c671c9128c058a2ea2",
+      "appended_lf_sha256": "05be7a14ac8a9bc00ef481f1ee3f342eb5872b7717188ee37c213b5d8ed067b1"
+    },
+    {
+      "fixture": "def test_behavior():\n    assert False\n",
+      "pytest_exit": 1,
+      "verdict": "FAIL",
+      "junit": "reprocert-run-8ys3fyut/.reprocert-pytest-junit.xml",
+      "original_sha256": "98c77eb02ef67152b046d28e4f92c19cc1c506a78e7f252d6a37bbcd03a085d8",
+      "appended_lf_sha256": "dabfc84510475a1e76862c86a29dd14e84e4005c248d7b3cd1fb32fea66edfe9"
+    }
+  ],
+  "checks": {
+    "version": true,
+    "passing": true,
+    "passing_certificate": true,
+    "passing_verify": true,
+    "passing_changed_xml": true,
+    "passing_cause": true,
+    "failing": true,
+    "failing_certificate": true,
+    "failing_verify": true,
+    "failing_changed_xml": true,
+    "failing_cause": true,
+    "distinct_outputs": true
+  },
+  "status": "PASS",
+  "finished_utc": "2026-12-30T09:25:16.480660+00:00"
+}

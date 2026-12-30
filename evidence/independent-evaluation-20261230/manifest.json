@@ -1,0 +1,47 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 2271,
+    "sha256": "c71148c09c5ca54a3bd6d40c1d7776ea22239b30e3f5ade7d21d19b2858379c4"
+  },
+  {
+    "path": "adopt-check.py",
+    "bytes": 3184,
+    "sha256": "d82beb8f0518811357aebb3d80a0d4633ab9105922a9073d652855690f7412d1"
+  },
+  {
+    "path": "checks.json",
+    "bytes": 5936,
+    "sha256": "988b36cc98c994b9f01d8632fbd468ec2ab37e05729b013881930ed89d931216"
+  },
+  {
+    "path": "local.json",
+    "bytes": 404,
+    "sha256": "ef92f0803d3ee538b7038cf43a5aa5ee1f62ee9068bfbccae2d1e74e1caef8f4"
+  },
+  {
+    "path": "pytest-trial/README.md",
+    "bytes": 2143,
+    "sha256": "5daf465ec8b845cef2b0ac39dd0baae81e28f87b71c729503d95b41231178430"
+  },
+  {
+    "path": "pytest-trial/manifest.json",
+    "bytes": 387,
+    "sha256": "3001cd8ac580f793223b10be28d4fa6067224b5e91c751c8bf1a34bda3b2117b"
+  },
+  {
+    "path": "pytest-trial/replay.py",
+    "bytes": 4768,
+    "sha256": "2c09140182c5538e3c6fad76a1aa9b19ac520a16e63a0d690b5bbd085b1bd36c"
+  },
+  {
+    "path": "pytest-trial/results.json",
+    "bytes": 5978,
+    "sha256": "be52cd24d0816b2abb4fcf3dace70ffc8a2fa940faf5403755f6e50fb868c66c"
+  },
+  {
+    "path": "record.json",
+    "bytes": 2649,
+    "sha256": "f020365cf9f869fd5e5bf8faf714858bfd5f1157dbd4fb1501c200fe65c53b74"
+  }
+]
