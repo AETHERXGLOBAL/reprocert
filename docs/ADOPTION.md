@@ -2,9 +2,11 @@
 
 ReproCert is intended to be used as an independent developer tool across repositories, not only inside its own test suite.
 
-## Current stable v1.0.0 adoption boundary
+## What the public release checks show
 
-The publicly published `aetherx-reprocert==1.0.0` and protected `AETHERXGLOBAL/reprocert@v1` were qualified by [14/14 internal-controlled public consumer jobs](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/37846420495) on the tested OS/Python matrix. Those tests demonstrate actual published-distribution consumption, **not** independent external adoption. The historical first cross-repository example documented below was produced inside AETHER X before stable v1 and must not be re-labelled as an independent v1 pilot.
+AETHER X runs [public consumer checks for 1.1.0](https://github.com/AETHERXGLOBAL/reprocert/pull/48). The [original 1.0.0 qualification](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/37846420495) covered the first published stable package and its initial `@v1` Action. Both workflows exercise public software under AETHER X control. They do not count as external adoption.
+
+The historical cross-repository example below was also produced inside AETHER X, before stable v1.
 
 For actual unrelated external repositories and first-run/failure evidence, use the [independent integration tracker #17](https://github.com/AETHERXGLOBAL/reprocert/issues/17); no trial is counted until an externally controlled workload and attributable evidence can be audited.
 

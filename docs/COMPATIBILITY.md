@@ -1,19 +1,23 @@
 # ReproCert Compatibility Contract
 
-**Public version 1.0.0 · Source candidate 1.1.0**
+**Current stable version [1.1.0](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0)**
 
-### Migration for existing consumers
+## Migration from 1.0.0
 
-- Use an isolated checkout and unique certificate destination when running the published 1.0.0 package. Its file evidence can refer to pre-existing files.
-- The 1.1.0 candidate adds per-invocation outputs and optional CLI preflight. Explicitly migrate generated reports. String paths still denote inputs. The exact 1.0.0 benchmark and pytest templates stop with ERROR if an earlier result exists.
-- The native pytest adapter now resolves `--junit` inside the new run directory. Update consumers to use the recorded evidence path. The generated claim path remains shared, so use a separate working directory per concurrent adapter. Retain the corresponding claim with each certificate.
-- New output claims require a compatible runner and verifier. To roll back, preserve existing evidence, use the prior claims and run 1.0.0 in a fresh directory. See [migration steps](RUN_OUTPUTS.md).
+1. Install `aetherx-reprocert==1.1.0` for both execution and verification. Update pinned Actions before adopting new claims. Keep copies of the old claim, certificate and evidence for replay.
+2. Classify each file. String paths can read pre-existing inputs. Use `output` entries for reports produced by the command and change the producer to write under `REPROCERT_OUTPUT_DIR`.
+3. Use `doctor --strict-outputs` and `run --strict-outputs` with the same `--allow-static-input` flags. The strict checks are opt-in for each invocation.
+4. Read the native pytest JUnit path from `certificate.evidence`. Keep the generated claim with each certificate. Use separate working directories for concurrent native pytest runs.
+
+The unmodified 1.0.0 benchmark and pytest templates return `ERROR` under 1.1.0 if their previous report already exists. Customized claims may still read a pre-existing file. Review [how to migrate each file](RUN_OUTPUTS.md).
+
+To roll back, restore the previous claims and run 1.0.0 in a fresh directory. The 1.0.0 runner rejects `output` entries. Keep a 1.1.0 verifier for any evidence using these declarations.
 
 ## Product version and wire format are separate contracts
 
 ReproCert package versions and ReproCert document API versions are related but not identical.
 
-The stable-v1 candidate introduces these preferred document identities:
+The following document identities remain stable in 1.1.0.
 
 - claim: `reprocert.dev/v1`
 - certificate: `reprocert.dev/certificate/v1`
@@ -93,9 +97,14 @@ Stable outputs:
 
 The Action fails the job unless the ReproCert verdict is PASS.
 
-Stable channel plan:
-- immutable: `AETHERXGLOBAL/reprocert@v1.0.0`
-- movable: `AETHERXGLOBAL/reprocert@v1`
+### Choosing an Action reference
+
+| Purpose | Reference |
+| --- | --- |
+| Pin the 1.1.0 release commit | `AETHERXGLOBAL/reprocert@e308e98bd07e577870f78ee968205047ad256516` |
+| Use the immutable release tag | `AETHERXGLOBAL/reprocert@v1.1.0` |
+| Follow stable v1 updates | `AETHERXGLOBAL/reprocert@v1` |
+| Replay a historical 1.0.0 claim | `AETHERXGLOBAL/reprocert@v1.0.0` |
 
 ## Runtime support contract
 

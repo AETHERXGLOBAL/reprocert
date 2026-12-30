@@ -1,6 +1,6 @@
 # Support
 
-ReproCert is an open-source developer product. The current supported stable release is **v1.0.0**, within its documented CLI, Python and GitHub Action boundaries. The historical `v0.2.2a1` Alpha remains available for reproduction; it is not the recommended current release.
+ReproCert is an open-source developer product. The current stable release is [v1.1.0](docs/STATUS.md). See the [installation guide](docs/QUICKSTART_5_MIN.md) or [migrate from 1.0.0](docs/RUN_OUTPUTS.md). Historical releases remain available for reproduction.
 
 ## Use GitHub Issues for
 

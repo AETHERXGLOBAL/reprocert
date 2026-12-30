@@ -1,6 +1,6 @@
 # JUnit Integration
 
-ReproCert v0.2 can read aggregate metrics from JUnit XML and use those metrics as explicit claim observations.
+ReproCert reads aggregate metrics from JUnit XML. When the test command produces the report, declare `- output: junit.xml` in `spec.evidence` and send the test runner's XML output to `REPROCERT_OUTPUT_DIR`. Use the logical name `junit.xml` in the check. A string declaration such as `- junit.xml` can read an earlier report. See the [pytest example](PYTEST.md) for the exact argument syntax.
 
 Supported metrics:
 

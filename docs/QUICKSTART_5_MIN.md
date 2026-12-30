@@ -1,79 +1,61 @@
-# 5-Minute Start — ReproCert v1.0.0 Stable
+# ReproCert 1.1.0 in five minutes
 
-ReproCert is designed to work without an AETHER X account, API key, hosted service, or approval.
+Run the first example locally. It needs Python 3.11–3.14 and access to PyPI for installation. No checkout, account, API key or hosted ReproCert service is required.
 
-## 1. Install
+## 1. Install the release
 
-Install from PyPI:
+Start in a fresh virtual environment. If you need one, run `python -m venv .venv` and activate it with `. .venv/bin/activate` on Linux or macOS, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell.
 
-~~~bash
-python -m pip install "aetherx-reprocert==1.0.0"
-~~~
+```sh
+python -m pip install "aetherx-reprocert==1.1.0"
+reprocert --version
+```
 
-Alternative protected stable v1 GitHub channel:
+Expect `reprocert 1.1.0`. [GitHub release](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0) · [PyPI files](https://pypi.org/project/aetherx-reprocert/1.1.0/#files)
 
-~~~bash
-python -m pip install "git+https://github.com/AETHERXGLOBAL/reprocert.git@v1"
-~~~
+## 2. Create a small claim
 
-## 2. Initialize your project
+```sh
+mkdir reprocert-demo
+cd reprocert-demo
+reprocert init command
+reprocert doctor --strict-outputs
+```
 
-For pytest:
+Open `reprocert.yml`. It runs a Python command and checks for `REPROCERT_OK` on standard output. Review any command before running it. `doctor` checks readiness and declarations without executing the claim. Git and Docker are optional for this example.
 
-~~~bash
-reprocert init pytest --github-actions
-~~~
+## 3. Run and verify
 
-For a normal command:
+```sh
+reprocert run reprocert.yml --strict-outputs -o certificate.json
+reprocert verify certificate.json --claim reprocert.yml --evidence-root .
+reprocert inspect certificate.json --json
+```
 
-~~~bash
-reprocert init command --github-actions
-~~~
+The command prints the marker, so the verdict is `PASS`. Verification checks the recorded result against the claim. It does not rerun the command.
 
-For a benchmark:
+## 4. Record a failure
 
-~~~bash
-reprocert init benchmark --github-actions
-~~~
+In `reprocert.yml`, change only `expected: REPROCERT_OK` to `expected: SOMETHING_ELSE`. Leave the command unchanged. Run these commands separately because the first should exit with code 1.
 
-Or let ReproCert conservatively auto-detect pytest:
+```sh
+reprocert run reprocert.yml --strict-outputs -o failed.json
+reprocert verify failed.json --claim reprocert.yml --evidence-root .
+```
 
-~~~bash
-reprocert init --github-actions
-~~~
+Expect a `FAIL` verdict and successful verification of the failure. The first certificate still corresponds to the original claim. Keep the matching claim and evidence with each certificate.
 
-ReproCert refuses to overwrite generated files unless you explicitly pass --force.
+## 5. Choose a project workflow
 
-## 3. Check readiness
+Go to your project root. Pick one path.
 
-~~~bash
-reprocert doctor
-~~~
+| Goal | Command | Preparation |
+| --- | --- | --- |
+| Record an existing pytest suite | `reprocert pytest --workdir . -o pytest-certificate.json -- -q` | Install pytest and project dependencies |
+| Generate a pytest claim and workflow | `reprocert init pytest --github-actions` | Review the generated dependency installation step |
+| Measure a benchmark | `reprocert init benchmark` | Supply a producer that writes `benchmark.json` under `REPROCERT_OUTPUT_DIR` |
+| Check another command | `reprocert init command --github-actions` | Replace the command and expected marker |
 
-Doctor checks Python, the claim, project write access, Git availability, optional Docker availability, and whether the generated GitHub Actions workflow exists.
+The generated workflow follows `AETHERXGLOBAL/reprocert@v1`. To pin the exact release, see the [integration guide](INTEGRATION_GUIDE.md#github-action). `init` refuses to overwrite existing generated files unless you explicitly use `--force`.
 
-WARN and INFO entries do not fail Doctor. A required-condition failure does.
-
-## 4. Run
-
-~~~bash
-reprocert run reprocert.yml -o reprocert-certificate.json
-~~~
-
-You receive one explicit verdict:
-
-PASS / FAIL / INCONCLUSIVE / ERROR
-
-## 5. Verify locally
-
-~~~bash
-reprocert verify reprocert-certificate.json --claim reprocert.yml --evidence-root .
-~~~
-
-This verification does not call AETHER X.
-
-## Existing pytest project with no scaffold
-
-~~~bash
-reprocert pytest --workdir . --output pytest-certificate.json -- -q
-~~~
+For generated files, declare `output` entries and retain each path listed in the certificate. A plain string can refer to a file left over from an earlier run. See the [working benchmark and migration example](RUN_OUTPUTS.md) and [pytest adapter](PYTEST.md).

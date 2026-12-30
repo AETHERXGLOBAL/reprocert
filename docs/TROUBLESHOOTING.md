@@ -26,7 +26,11 @@ The declared execution did not complete as specified. Common causes include an e
 
 ## Verdict is INCONCLUSIVE
 
-Execution completed, but required evidence could not be resolved or evaluated. Check evidence paths, JSON pointers, JUnit files, and permissions.
+Execution completed, but required evidence could not be resolved or evaluated. Check evidence paths, JSON pointers, JUnit files and permissions. With `output` declarations, look in the certificate's `run.output_directory`. A report in the project root cannot satisfy an output check.
+
+## A previously working benchmark or pytest claim stops before execution
+
+The exact 1.0.0 templates can trigger a guard when an old report exists. Preserve earlier evidence, then use a clean directory or [migrate the producer and the claim together](RUN_OUTPUTS.md). For `--strict-outputs`, explicitly allow each intentional input with `--allow-static-input`. A refused command can leave an earlier certificate untouched. Always check the exit code.
 
 ## init refuses to write
 
@@ -42,7 +46,7 @@ Replace the generated dependency-install step with uv, Poetry, Hatch, PDM, Conda
 
 ## Windows
 
-The normal CLI, pytest/JUnit integration, policy layer, init, doctor, and GitHub Action are tested on Windows.
+The public CLI test matrix includes Windows. The public Action consumer runs on Ubuntu. See the [tested release scope](STATUS.md).
 
 The hardened Docker execution profile has a narrower POSIX-host support boundary.
 

@@ -2,7 +2,19 @@
 
 All notable public project changes are recorded here.
 
-The project is pre-1.0; interfaces may evolve while the public alpha is hardened.
+## [1.1.0](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.1.0) — Outputs for each run
+
+- Declare generated files as `output` entries in v1 claims. The producer receives a new `REPROCERT_OUTPUT_DIR` on each run. If an accepted command omits a required output, the verdict is `INCONCLUSIVE`.
+- Check file declarations with `doctor --strict-outputs` and `run --strict-outputs`. Use `--allow-static-input` for each intentionally supplied file.
+- Read the native pytest report from the path recorded in the certificate. Benchmark and pytest templates now use run-specific outputs.
+- The CLI checks certificate destinations for conflicts. The Action stages and verifies a new certificate before exposing its digest.
+- Existing string paths still allow pre-existing files. Review [migration and rollback](docs/COMPATIBILITY.md) before changing runners or consumers.
+
+[PyPI 1.1.0](https://pypi.org/project/aetherx-reprocert/1.1.0/) · [Publication run](https://github.com/AETHERXGLOBAL/reprocert/actions/runs/52706034407) · [Public consumer checks](https://github.com/AETHERXGLOBAL/reprocert/pull/48)
+
+## [1.0.0](https://github.com/AETHERXGLOBAL/reprocert/releases/tag/v1.0.0) — First stable release
+
+Established the v1 claim, certificate, policy and suite formats, retained support for reading eligible Alpha records and introduced the protected `@v1` channel. See the [original release evidence](docs/STATUS.md#historical-stable-v100).
 
 ## 0.2.2a1 — Self-service public alpha
 

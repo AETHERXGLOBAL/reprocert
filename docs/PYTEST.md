@@ -1,6 +1,6 @@
 # Pytest-Native Adapter
 
-ReproCert v0.2.1 adds a convenience adapter for projects that already use pytest.
+Use `reprocert pytest` in an environment where pytest and the project's test dependencies are installed. The adapter creates a claim and records the test result.
 
 ## Run
 
@@ -28,13 +28,12 @@ This prevents a normal test failure from being mislabeled as an infrastructure/e
 The adapter writes:
 
 - `.reprocert-pytest-claim.json` — the explicit generated claim;
-- `reprocert-run-<id>/.reprocert-pytest-junit.xml` by default in this
-  source revision — pytest's JUnit evidence for this invocation;
+- `reprocert-run-<id>/.reprocert-pytest-junit.xml` by default in 1.1.0, containing this run's JUnit evidence
 - the certificate path selected with `--output`.
 
 Supply the generated claim to `reprocert verify` and pass the working
-directory as `--evidence-root`. The published v1.0.0 adapter used a fixed
-JUnit file. With output support, `--junit reports/tests.xml` selects a
+directory as `--evidence-root`. The 1.0.0 adapter used a fixed
+JUnit file. In 1.1.0, `--junit reports/tests.xml` selects a
 path inside the new run directory. Find the actual file in the certificate's
 `evidence` array. Keep the claim before rerunning with different arguments.
 

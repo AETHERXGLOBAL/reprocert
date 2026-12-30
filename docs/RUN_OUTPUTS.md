@@ -2,9 +2,23 @@
 
 Use an output declaration when a command must produce a file on every
 invocation. Keep a string path when checking a file that may already exist.
-This source revision adds outputs to v1. The published 1.0.0 runner rejects
-the new object syntax. Use a runner and verifier built from a revision with
-output support, including in CI.
+ReproCert 1.1.0 supports output declarations in v1 claims. The 1.0.0 runner rejects this syntax.
+
+## Upgrade the runner and verifier together
+
+```sh
+python -m pip install "aetherx-reprocert==1.1.0"
+reprocert --version
+```
+
+Use [the 1.1.0 Action](INTEGRATION_GUIDE.md#github-action) in CI. Updating the package leaves existing claims and producer code unchanged. Keep old claim and evidence pairs until you have verified the replacement.
+
+| File role | Evidence entry | Where ReproCert reads it |
+| --- | --- | --- |
+| Supplied data | `- input.json` | The working directory, even if the file predates this run |
+| New report | `- output: benchmark.json` | The directory assigned to this invocation |
+
+The new directory prevents accidental reuse of an earlier output. A program can still copy old bytes into it. Verification checks the recorded paths and hashes and cannot determine when the data was measured.
 
 ## Check a customized claim before running it
 
@@ -120,7 +134,7 @@ It does no shell expansion or substitution inside other arguments.
 
 ## Path and execution contract
 
-- Each invocation creates a new `reprocert-run-*` directory under the
+- Each invocation with declared outputs creates a new `reprocert-run-*` directory under the
   working directory. The command still starts in its original working
   directory. The child receives the absolute directory in
   `REPROCERT_OUTPUT_DIR`, under `/workspace` for the Docker profile.
